@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        姓: <input type="text" v-model="lastName">
+        名: <input type="text" v-model="firstName">
+        <!-- 執行時機: 當任何資料改變時，會需要重新渲染 HTML 時 -->
+        <p>{{ fullMethod() }}</p>
+        <p>{{ lastName + firstName }}</p>
+        <!-- 執行時機: 當 computed 用到的資料有變時 -->
+        <p>{{ fullName }}</p>
+        <input type="button" :value="num" @click="num++">
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    firstName: '',
+                    lastName: '',
+                    num: 0
+                }
+            },
+            methods: {
+                fullMethod() {
+                    console.log('methods')
+                    return this.lastName + this.firstName
+                }
+            },
+            // 經過 function 處理產生的動態唯讀資料
+            // function 一定要 return
+            computed: {
+                fullName() {
+                    console.log('computed')
+                    return this.lastName + this.firstName
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

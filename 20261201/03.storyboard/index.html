@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鏡中多出的走廊｜高潮分鏡</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #07080a; color: #d8d4cc; font-family: "Noto Serif TC", "PMingLiU", serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; }
+  #stage { position: relative; width: min(100%, 1280px); aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-radius: 4px; box-shadow: 0 0 60px #000; }
+  #scene { position: absolute; inset: 0; transform-origin: center; }
+  #scene svg { width: 100%; height: 100%; display: block; }
+  .push  { animation: push 6s ease-in-out forwards; }
+  .pull  { animation: pull 6s ease-in-out forwards; }
+  .panL  { animation: panL 6s linear forwards; }
+  .panR  { animation: panR 6s linear forwards; }
+  .tiltU { animation: tiltU 6s ease-in-out forwards; }
+  .still { animation: shake 6s ease-in-out forwards; }
+  @keyframes push  { from { transform: scale(1); } to { transform: scale(1.22); } }
+  @keyframes pull  { from { transform: scale(1.22); } to { transform: scale(1); } }
+  @keyframes panL  { from { transform: scale(1.18) translateX(4%); } to { transform: scale(1.18) translateX(-4%); } }
+  @keyframes panR  { from { transform: scale(1.18) translateX(-4%); } to { transform: scale(1.18) translateX(4%); } }
+  @keyframes tiltU { from { transform: scale(1.2) translateY(4%); } to { transform: scale(1.2) translateY(-4%); } }
+  @keyframes shake { 0%,100% { transform: scale(1.05); } 30% { transform: scale(1.05) translate(.3%, .2%); } 60% { transform: scale(1.05) translate(-.3%, -.2%); } }
+  #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%); }
+  #grain { position: absolute; inset: 0; pointer-events: none; opacity: .08; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); animation: grain .4s steps(2) infinite; }
+  @keyframes grain { 50% { transform: translate(-2%, 1%); } }
+  #fade { position: absolute; inset: 0; background: #000; pointer-events: none; opacity: 0; transition: opacity .7s; }
+  #fade.on { opacity: 1; }
+  #tag { position: absolute; top: 14px; left: 18px; font: 12px/1.6 monospace; color: #aaa; letter-spacing: .08em; text-shadow: 0 0 4px #000; }
+  #sub { position: absolute; left: 6%; right: 6%; bottom: 7%; text-align: center; font-size: clamp(14px, 2.3vw, 28px); line-height: 1.7; color: #f2eee4; text-shadow: 0 2px 8px #000, 0 0 2px #000; opacity: 0; }
+  #sub.show { animation: subIn 5.4s ease forwards; }
+  @keyframes subIn { 0% { opacity: 0; transform: translateY(8px); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  #title { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: #000; text-align: center; }
+  #title h1 { font-size: clamp(24px, 5vw, 56px); letter-spacing: .3em; font-weight: 400; }
+  #title p { color: #888; letter-spacing: .2em; }
+  #bar { width: min(100%, 1280px); display: flex; align-items: center; gap: 10px; }
+  #prog { flex: 1; display: flex; gap: 3px; }
+  #prog i { flex: 1; height: 6px; background: #2a2c30; cursor: pointer; border-radius: 2px; }
+  #prog i.done { background: #8a6d3b; }
+  #prog i.cur { background: #e0b25c; }
+  button { background: #1b1d21; color: #ddd; border: 1px solid #333; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; }
+  button:hover { background: #26292e; }
+  #list { width: min(100%, 1280px); display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; font-size: 12px; color: #999; }
+  #list div { border: 1px solid #25272b; padding: 8px 10px; border-radius: 4px; cursor: pointer; line-height: 1.5; }
+  #list div.cur { border-color: #e0b25c; color: #ddd; }
+  #list b { color: #e0b25c; font-weight: 400; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scene"></div>
+  <div id="vignette"></div><div id="grain"></div>
+  <div id="tag"></div>
+  <div id="sub"></div>
+  <div id="fade"></div>
+  <div id="title"><h1>鏡中多出的走廊</h1><p>— 第七天・高潮 —</p></div>
+</div>
+<div id="bar">
+  <button id="play">▶ 播放</button>
+  <button id="prev">◀</button><button id="next">▶</button>
+  <div id="prog"></div>
+</div>
+<div id="list"></div>
+
+<script>
+const W = 1600, H = 900;
+const svg = (body, defs = '') => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${defs}
+  <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <radialGradient id="lamp"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cold"><stop offset="0" stop-color="#6e8fb5" stop-opacity=".5"/><stop offset="1" stop-color="#6e8fb5" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1a1c20"/><stop offset="1" stop-color="#0e0f12"/></linearGradient>
+  <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2119"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+  </defs>${body}</svg>`;
+
+/* 小工具：木地板、人形 */
+const floorLines = (y0) => Array.from({ length: 9 }, (_, i) => `<line x1="${800 + (i - 4) * 40}" y1="${y0}" x2="${800 + (i - 4) * 260}" y2="${H}" stroke="#000" stroke-opacity=".35" stroke-width="2"/>`).join('');
+const person = (x, y, s = 1, curled = false) => curled
+  ? `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="40" rx="120" ry="24" fill="#000" opacity=".5"/><path d="M-90 30 Q-100 -70 0 -80 Q100 -70 90 30 Z" fill="#3a3f48"/><circle cx="-10" cy="-90" r="34" fill="#4a4540"/><rect x="40" y="-30" width="70" height="70" rx="14" fill="#5a3b2a"/></g>`
+  : `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="50" ry="10" fill="#000" opacity=".5"/><path d="M-34 0 L-26 -170 Q0 -190 26 -170 L34 0 Z" fill="#14161a"/><circle cx="0" cy="-205" r="26" fill="#14161a"/></g>`;
+
+const scenes = {
+  // 1 客廳全景
+  s1: () => svg(`
+    <rect width="${W}" height="${H}" fill="url(#wall)"/>
+    <rect y="560" width="${W}" height="340" fill="url(#floor)"/>${floorLines(560)}
+    <circle cx="260" cy="260" r="260" fill="url(#lamp)" opacity=".55"/>
+    <rect x="248" y="230" width="24" height="60" rx="8" fill="#ffd98f"/>
+    <rect x="1180" y="180" width="260" height="400" fill="#050506"/>
+    <rect x="1180" y="180" width="260" height="400" fill="none" stroke="#2c2f35" stroke-width="10"/>
+    <rect x="1290" y="560" width="40" height="6" fill="#e0b25c" opacity=".35"/>
+    ${person(640, 700, 1.6, true)}
+    <text x="800" y="120" fill="#fff" opacity="0" font-size="1">.</text>`),
+
+  // 2 牆面：藍筆短橫消失
+  s2: () => svg(`
+    <rect width="${W}" height="${H}" fill="#17191d"/>
+    ${Array.from({ length: 30 }, (_, i) => `<rect x="${i * 56}" y="0" width="1" height="${H}" fill="#fff" opacity=".02"/>`).join('')}
+    <rect x="980" y="0" width="150" height="${H}" fill="#3a2a1c"/><rect x="980" y="0" width="10" height="${H}" fill="#1a120b"/>
+    <rect x="1130" y="0" width="470" height="${H}" fill="#0a0a0c"/>
+    <ellipse cx="1055" cy="420" rx="46" ry="18" fill="none" stroke="#6e8fb5" stroke-width="2" stroke-dasharray="8 10" opacity=".55"/>
+    <text x="1055" y="470" fill="#6e8fb5" opacity=".6" font-size="22" text-anchor="middle" font-family="sans-serif">（這裡原本有一道）</text>
+    <rect width="${W}" height="${H}" fill="url(#cold)" opacity=".15"/>`),
+
+  // 3 浴室門框內側：藍筆短橫
+  s3: () => svg(`
+    <rect width="${W}" height="${H}" fill="#0d0f12"/>
+    <rect x="520" y="0" width="560" height="${H}" fill="#42311f"/>
+    <rect x="520" y="0" width="22" height="${H}" fill="#1b130b"/>
+    <rect x="1058" y="0" width="22" height="${H}" fill="#1b130b"/>
+    ${Array.from({ length: 12 }, (_, i) => `<path d="M${540} ${60 + i * 70} q250 ${i % 2 ? 14 : -14} 520 0" stroke="#2a1d10" stroke-width="2" fill="none"/>`).join('')}
+    <g class="pen"><path d="M690 430 L900 446" stroke="#4aa3ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="230" stroke-dashoffset="230"><animate attributeName="stroke-dashoffset" from="230" to="0" dur="2.4s" begin="1s" fill="freeze"/></path>
+    <path d="M690 430 L900 446" stroke="#4aa3ff" stroke-width="30" stroke-linecap="round" opacity=".18" filter="url(#blur)"/></g>
+    <path d="M1085 440 Q1140 420 1200 440" stroke="#4aa3ff" stroke-width="3" fill="none" stroke-dasharray="6 8" opacity=".6"/>
+    <rect x="1080" y="0" width="520" height="${H}" fill="#000" opacity=".7"/>`),
+
+  // 4 回憶：前房東
+  s4: () => svg(`
+    <rect width="${W}" height="${H}" fill="#2b2a28"/>
+    <rect width="${W}" height="${H}" fill="#fff" opacity=".04"/>
+    <rect x="1000" y="180" width="320" height="720" fill="#454240"/>
+    <rect x="1000" y="180" width="320" height="720" fill="none" stroke="#6a665f" stroke-width="12"/>
+    <rect x="320" y="400" width="60" height="100" rx="8" fill="#7a766e"/><rect x="340" y="420" width="20" height="30" fill="#2b2a28"/>
+    ${person(640, 880, 3.2)}
+    <rect width="${W}" height="${H}" fill="#e8e0cc" opacity=".08"/>`),
+
+  // 5 紅繩指向走廊深處
+  s5: () => svg(`
+    <rect width="${W}" height="${H}" fill="url(#wall)"/>
+    <rect y="470" width="${W}" height="430" fill="url(#floor)"/>${floorLines(470)}
+    <ellipse cx="800" cy="520" rx="150" ry="14" fill="#6e8fb5" opacity=".15"/>
+    <rect x="740" y="250" width="120" height="220" fill="#030304"/>
+    <rect x="768" y="300" width="64" height="170" fill="#e0b25c" opacity=".08"/>
+    <path d="M360 770 L1140 780 L1500 880 L1500 900 L300 900 Z" fill="#3a2a1c"/>
+    <ellipse cx="520" cy="800" rx="44" ry="12" fill="none" stroke="#b89a70" stroke-width="3" opacity=".6"/>
+    <path d="M820 800 L800 470" stroke="#b22" stroke-width="7" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340"><animate attributeName="stroke-dashoffset" from="340" to="0" dur="3s" begin=".4s" fill="freeze"/></path>
+    <path d="M820 800 L800 470" stroke="#b22" stroke-width="22" opacity=".15" filter="url(#blur)"/>
+    <text x="520" y="860" fill="#999" opacity=".6" font-size="20" text-anchor="middle" font-family="sans-serif">杯痕</text>`),
+
+  // 6 木門微開，黃光
+  s6: () => svg(`
+    <rect width="${W}" height="${H}" fill="#0b0c0e"/>
+    <path d="M0 900 L560 620 L1040 620 L1600 900 Z" fill="#1a130d"/>
+    <rect x="560" y="140" width="480" height="480" fill="#0f1114"/>
+    <rect x="690" y="190" width="220" height="430" fill="#2f2f33"/>
+    <rect x="690" y="190" width="220" height="430" fill="none" stroke="#1a1a1d" stroke-width="8"/>
+    <rect x="906" y="196" width="10" height="418" fill="#ffcf7a"/>
+    <rect x="906" y="196" width="40" height="418" fill="#ffcf7a" opacity=".35" filter="url(#blur)"/>
+    <path d="M916 614 L1100 900 L760 900 Z" fill="#ffcf7a" opacity=".12"/>
+    <circle cx="710" cy="420" r="9" fill="#888"/>`),
+
+  // 7 小書房
+  s7: () => svg(`
+    <rect width="${W}" height="${H}" fill="#14100c"/>
+    <circle cx="560" cy="380" r="520" fill="url(#lamp)" opacity=".7"/>
+    <rect x="200" y="620" width="1200" height="40" fill="#5a3f26"/><rect x="260" y="660" width="40" height="240" fill="#3a2917"/><rect x="1300" y="660" width="40" height="240" fill="#3a2917"/>
+    <path d="M520 620 L560 420 L640 420 L680 620 Z" fill="#7d6a3a"/><ellipse cx="600" cy="420" rx="90" ry="20" fill="#ffe9b0"/><rect x="590" y="440" width="20" height="180" fill="#3a2f1d"/>
+    <path d="M820 620 L1040 600 L1100 580 L880 600 Z" fill="#e7e0cf"/><path d="M760 625 L1100 625 L1100 600 L780 610 Z" fill="#f0ead9"/>
+    <rect x="1130" y="590" width="150" height="14" rx="7" fill="#4aa3ff"/>
+    ${person(960, 900, 2.6)}
+    <rect width="${W}" height="${H}" fill="#000" opacity=".25"/>`),
+
+  // 8 筆記本特寫：畫短橫
+  s8: () => svg(`
+    <rect width="${W}" height="${H}" fill="#18130e"/>
+    <circle cx="300" cy="150" r="600" fill="url(#lamp)" opacity=".5"/>
+    <rect x="260" y="140" width="1080" height="640" rx="14" fill="#efe8d6" transform="rotate(-2 800 450)"/>
+    ${Array.from({ length: 9 }, (_, i) => `<line x1="300" y1="${230 + i * 64}" x2="1300" y2="${222 + i * 64}" stroke="#b8b09a" stroke-width="1.5"/>`).join('')}
+    <path d="M620 470 L960 480" stroke="#2a73d6" stroke-width="9" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340"><animate attributeName="stroke-dashoffset" from="340" to="0" dur="2.2s" begin=".8s" fill="freeze"/></path>
+    <g><animateTransform attributeName="transform" type="translate" from="0 0" to="340 10" dur="2.2s" begin=".8s" fill="freeze"/>
+      <path d="M600 470 L560 380 L590 372 L636 462 Z" fill="#2a73d6"/><path d="M560 380 L540 330 L572 322 L590 372 Z" fill="#222"/></g>`),
+
+  // 9 走廊盡頭的女孩
+  s9: () => svg(`
+    <rect width="${W}" height="${H}" fill="url(#wall)"/>
+    <path d="M0 900 L520 560 L1080 560 L1600 900 Z" fill="#1d1710"/>
+    <rect x="520" y="140" width="560" height="420" fill="#090a0c"/>
+    <rect x="380" y="520" width="130" height="14" fill="#6a4a2a"/><rect x="396" y="534" width="10" height="70" fill="#4a331c"/><rect x="484" y="534" width="10" height="70" fill="#4a331c"/>
+    <rect x="1120" y="420" width="260" height="400" fill="#2f2f33" transform="skewY(-6)"/>
+    <rect x="1120" y="420" width="12" height="400" fill="#ffcf7a" transform="skewY(-6)"/>
+    ${person(800, 560, 1.1)}
+    <rect x="814" y="410" width="30" height="34" rx="4" fill="#d8d4cc"/>
+    <rect x="380" y="500" width="30" height="34" rx="4" fill="#d8d4cc" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="3.5s" fill="freeze"/></rect>
+    <rect x="590" y="260" width="130" height="150" rx="10" fill="#8fd1ff" opacity=".12"/>`),
+
+};
+// 10 門縫視角：兩側黑邊遮住，只留中間一道縫，紅繩打結
+scenes.s10 = () => svg(`
+  <rect width="${W}" height="${H}" fill="#14100c"/>
+  <circle cx="800" cy="520" r="520" fill="url(#lamp)" opacity=".8"/>
+  <path d="M520 640 Q700 540 820 600 Q940 660 1080 560" stroke="#b22" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="720" stroke-dashoffset="720"><animate attributeName="stroke-dashoffset" from="720" to="0" dur="2.6s" begin=".3s" fill="freeze"/></path>
+  <ellipse cx="1080" cy="560" rx="30" ry="20" fill="none" stroke="#b22" stroke-width="10" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".4s" begin="3s" fill="freeze"/></ellipse>
+  <rect x="0" y="0" width="560" height="${H}" fill="#020203"/><rect x="1040" y="0" width="560" height="${H}" fill="#020203"/>`);
+
+const shots = [
+  { id: 's1', size: '全景', cam: 'push', t: '第七天深夜・客廳',
+    sub: '第七天深夜，美玲蜷縮在客廳地板上，指節因為用力抓著背包帶而泛白。' },
+  { id: 's2', size: '特寫', cam: 'panL', t: '次臥門框',
+    sub: '次臥門框右邊的藍筆短橫，不見了。' },
+  { id: 's3', size: '特寫', cam: 'push', t: '浴室門框內側',
+    sub: '它出現在浴室門框內側——筆跡的方向，像是從門的另一側畫過來的。' },
+  { id: 's4', size: '回憶・中景', cam: 'still', t: '交屋那天（回憶）',
+    sub: '「這間房子很省電，很多地方根本不用開燈。」' },
+  { id: 's5', size: '俯拍', cam: 'tiltU', t: '客廳茶几',
+    sub: '馬克杯不見了。那條紅繩躺在桌面中央，死結已解開，拉成筆直的線，指向走廊深處。' },
+  { id: 's6', size: '中遠景', cam: 'push', t: '走廊盡頭',
+    sub: '木門微微開了一條縫，透出柔和黃光。' },
+  { id: 's7', size: '中景', cam: 'panR', t: '小書房',
+    sub: '她沒有再往大門走。門後是一間小書房——檯燈、空白筆記本，與一支藍筆。' },
+  { id: 's8', size: '大特寫', cam: 'push', t: '筆記本',
+    sub: '她坐下來，拿起藍筆，在紙上畫了一道短橫。' },
+  { id: 's9', size: '遠景', cam: 'pull', t: '走廊盡頭（門外）',
+    sub: '門外傳來腳步聲。一個端著馬克杯的年輕女孩，皺眉看著多出來的那扇門……\n她沉默片刻，把馬克杯輕輕放在門口的邊桌上。' },
+  { id: 's10', size: '極特寫', cam: 'push', t: '門縫',
+    sub: '美玲透過門縫看著她，拿起紅繩，在指尖繞了一圈，打上歪斜的死結。' },
+];
+
+const $ = (s) => document.querySelector(s);
+const scene = $('#scene'), sub = $('#sub'), tag = $('#tag'), fade = $('#fade'), title = $('#title');
+const prog = $('#prog'), list = $('#list');
+let cur = -1, timer = null, playing = false;
+const DUR = 6000;
+
+shots.forEach((s, i) => {
+  const b = document.createElement('i'); b.onclick = () => go(i); prog.appendChild(b);
+  const d = document.createElement('div'); d.onclick = () => go(i);
+  d.innerHTML = `<b>鏡頭 ${i + 1}｜${s.size}</b><br>${s.t}`; list.appendChild(d);
+});
+
+function go(i) {
+  clearTimeout(timer);
+  if (i < 0) i = 0;
+  if (i >= shots.length) { end(); return; }
+  cur = i;
+  const s = shots[i];
+  title.style.display = 'none';
+  fade.classList.add('on');
+  setTimeout(() => {
+    scene.className = '';
+    scene.innerHTML = scenes[s.id]();
+    void scene.offsetWidth;
+    scene.className = s.cam;
+    sub.classList.remove('show'); void sub.offsetWidth;
+    sub.textContent = s.sub; sub.style.whiteSpace = 'pre-line'; sub.classList.add('show');
+    tag.textContent = `SHOT ${String(i + 1).padStart(2, '0')}/${shots.length}  ·  ${s.size}  ·  ${s.t}`;
+    fade.classList.remove('on');
+    [...prog.children].forEach((e, k) => e.className = k < i ? 'done' : k === i ? 'cur' : '');
+    [...list.children].forEach((e, k) => e.className = k === i ? 'cur' : '');
+  }, 450);
+  if (playing) timer = setTimeout(() => go(i + 1), DUR);
+}
+function end() {
+  playing = false; $('#play').textContent = '▶ 重播';
+  fade.classList.add('on'); sub.classList.remove('show');
+  setTimeout(() => { title.style.display = 'flex'; tag.textContent = ''; fade.classList.remove('on'); }, 700);
+  [...prog.children].forEach((e) => e.className = 'done');
+}
+$('#play').onclick = () => {
+  if (playing) { playing = false; clearTimeout(timer); $('#play').textContent = '▶ 播放'; return; }
+  playing = true; $('#play').textContent = '❚❚ 暫停';
+  go(cur >= shots.length - 1 || cur < 0 ? 0 : cur);
+};
+$('#prev').onclick = () => go(cur - 1);
+$('#next').onclick = () => go(cur + 1);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+  if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
+});
+go(0);
+</script>
+</body>
+</html>

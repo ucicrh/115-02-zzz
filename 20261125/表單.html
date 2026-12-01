@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <!-- 
+      v-model 雙向綁定，綁定輸入欄位使用者輸入的值
+      .trim   自動移除前後空白
+      .lazy   只有在 change 時會更新資料
+      .number 自動轉成數字
+      https://zh-hk.vuejs.org/guide/essentials/forms.html#modifiers
+    -->
+        <input v-model.trim.lazy="form.text" type="text">
+        <p>{{ form.text }}</p>
+        <!--
+      radio、checkbox 用 v-model 分組
+      v-model = 使用者選的值
+      value   = 選項本身的值
+      value 沒有使用 : 或 v-bind 時，資料型態都是文字
+    -->
+        <input v-model="form.radio1" value="1" type="radio">
+        <input v-model="form.radio1" value="abc" type="radio">
+        <input v-model="form.radio1" value="true" type="radio">
+        {{ form.radio1 }} {{ typeof form.radio1 }}
+        <br>
+        <input v-model="form.radio2" :value="1" type="radio">
+        <input v-model="form.radio2" :value="'abc'" type="radio">
+        <input v-model="form.radio2" :value="true" type="radio">
+        {{ form.radio2 }} {{ typeof form.radio2 }}
+        <br>
+        <!-- 用迴圈一次印出所有 checkbox -->
+        <template v-for="(value, index) in drinks">
+            <label :for="'check'+index">{{ value }}</label>
+            <input type="checkbox" :id="'check'+index" :value="value" v-model="form.check">
+        </template>
+        {{ form.check }}
+        <br>
+        <!-- 分開綁定值和文字 -->
+        <select v-model="form.select">
+            <option v-for="value in phones" :value="value.value">{{ value.label }}</option>
+        </select>
+        {{ form.select }}
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    form: {
+                        text: '',
+                        radio1: undefined,
+                        radio2: undefined,
+                        check: [],
+                        select: undefined
+                    },
+                    drinks: ['50嵐', '得正', 'coco'],
+                    phones: [
+                        { label: '選擇選項', value: undefined },
+                        { label: 'Nothing Phone', value: 'n' },
+                        { label: 'iPhone', value: 'i' },
+                    ]
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

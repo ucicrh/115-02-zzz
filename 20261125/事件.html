@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <!-- 
+      v-on 或 @ 綁定事件
+      1. 只寫 function 名稱不傳參數，仍然可以收到 event
+      2. 寫 function() 可以傳自訂參數，但是會收不到 event
+      3. 寫 function() 可以傳自訂參數，如果要收到 event，使用 $event 傳進 function
+    -->
+        <input type="button" value="按鈕" v-on:click="btnClick">
+        <input type="button" value="按鈕" @click="btnClick">
+        <input type="button" value="按鈕" @click="btnClick2('abc')">
+        <input type="button" value="按鈕" @click="btnClick3('abc', $event)">
+        <hr>
+        <input type="text" v-model="input" @keydown.enter="add">
+        <ul>
+            <li v-for="item in list">{{ item }}</li>
+        </ul>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    input: '',
+                    list: []
+                }
+            },
+            methods: {
+                btnClick(event) {
+                    console.log(event)
+                },
+                btnClick2(text) {
+                    console.log(text)
+                },
+                btnClick3(text, event) {
+                    console.log(text, event)
+                },
+                add() {
+                    // methods 要取到 data 的資料，要加 this
+                    if (this.input.length === 0) return
+                    this.list.push(this.input)
+                    this.input = ''
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

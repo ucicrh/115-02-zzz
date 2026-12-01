@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            box-sizing: border-box;
+            transition: 1s;
+        }
+
+        :root {
+            --primary: blue;
+            --secondary: #777;
+            --success: green;
+            --info: lightblue;
+            --warning: orange;
+            --danger: red;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url("https://picsum.photos/1920/1000/?random=1") no-repeat center/cover;
+        }
+
+        .container {
+            background-color: #fff;
+            width: 95%;
+            margin: 1rem auto;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+
+        h1 {
+            color: var(--warning);
+            border-color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar {
+            display: none;
+            width: 150px;
+            color: #fff;
+            border-radius: 1rem;
+            padding: 1rem;
+            border-color: #000;
+            position: fixed;
+            left: 0;
+        }
+
+        .isShow {
+            display: none;
+        }
+
+        @media (min-width: 576px) {}
+
+        @media (max-width: 768px) {}
+
+        @media (min-width: 576px) and (max-width: 768px) {}
+
+        @media (min-width: 576px) {
+            body {
+                background: url("https://picsum.photos/1920/1000/?random=2" no-repeat center/cover);
+            }
+
+            .container {
+                border: 5px dashed #000;
+            }
+
+            h1 {
+                color: yellow;
+                background-color: darkmagenta;
+            }
+        }
+
+        @media (min-width: 768px) {
+            body {
+                background: url("https://picsum.photos/1920/1000/?random=3" no-repeat center/cover);
+            }
+
+            .container {
+                width: 80%;
+                border: 10px outset #000;
+                outline: 10px dashed white;
+            }
+
+            h1 {
+                color: yellow;
+                background-color: blue;
+            }
+        }
+
+        @media (min-width: 992px) {
+            body {
+                background: url("https://picsum.photos/1920/1000/?random=4") no-repeat center/cover;
+            }
+
+            .container {
+                border: 10px outset #000;
+                outline: none;
+                box-shadow: 0 0 50px 25px rgba(0, 0, 0, 0.5);
+            }
+
+            h1 {
+                color: var(--warning);
+                background-color: rgb(36, 57, 85);
+            }
+
+            .isShow {
+                display: inline;
+            }
+
+            .side-bar {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>響應式網頁<span class="isShow">(Responsive web design, RWD)</span></h1>
+        <ul>
+            <li>1. 響應式網頁就像流水能適應各種形狀的容器，能在每個裝置的尺寸正常瀏覽</li>
+            <li>2. css的媒體查詢（media queries）負責響應式最主要的工作</li>
+            <li>3. 媒體查詢的斷點（breakpoint）是用來定義不同的裝置尺寸的分界點</li>
+            <li>4. &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</li>
+            <li>5. 實用相對單位設定字體大小，例如 em,rem,%等，寬度都應該使用相對單位（%），例如網格系統</li>
+            <li>6. 行動裝置優先的漸進增强概念，基於最小尺寸開始思考内容的設計模式</li>
+        </ul>
+    </div>
+    <div class="sidebar">
+        產業不說都市不可能有很多深深開通，執行時間民主在於主板人員歌詞靈魂新臺幣日報一點，一面藥物覺得，回頭民國疾病競爭人才隨後魯蛇糖尿病流行通過家裡關係科技有限公司，定義激情加入就業造型供應商但在我來老婆策略微笑極大，超級失望金幣下載寬頻請點擊形成，將其自動決。
+    </div>
+</body>
+
+</html>

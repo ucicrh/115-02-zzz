@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object-fit</title>
+</head>
+
+<body>
+    <link rel="stylesheet" href="./style.css">
+    <div class="container">
+
+        <head>
+            <h1>影像比例救星 object-fit 與 object-position</h1>
+            <p class="subtitle">告別圖片壓扁與變形</p>
+        </head>
+
+        <main>
+            <section class="demo-section">
+                <h2 class="section-title">1. object-fit 五大屬性對照</h2>
+                <div class="grid-five">
+
+                    <article class="fit-card">
+                        <h3>fill(預設)</h3>
+                        <p>硬塞拉伸填滿，破壞原圖比例，影像變形</p>
+                        <div class="frame-box">
+                            <img src="https://picsum.photos/600/800/?random=10" class="fit-fill">
+                        </div>
+                    </article>
+
+                    <article class="fit-card">
+                        <h3>contain</h3>
+                        <p>完整保留影像比例，長邊觸頂，兩側產生黑底留白</p>
+                        <div class="frame-box">
+                            <img src="https://picsum.photos/600/800/?random=10" class="fit-contain">
+                        </div>
+                    </article>
+
+                    <article class="fit-card">
+                        <h3>cover（實用）</h3>
+                        <p>等比例縮放完整填滿，超出相框部分被自然裁切</p>
+                        <div class="frame-box">
+                            <img src="https://picsum.photos/600/800/?random=10" class="fit-cover">
+                        </div>
+                    </article>
+                    <hr>
+                    <p>1. 先用圖片填滿容器，用100%可能會導致圖片變形</p>
+                    <p>2. 再用 object-fit: cover 來控制圖片顯示方式</p>
+                    <p>3. 也可以用 object-position： 50% 50%; 來調整圖片的對齊位置</p>
+                    <div style="width: 400px;height: 200px;border: 10px solid #ffa;">
+                        <img src="https://picsum.photos/200/400/?random=10"
+                            style="width: 100%;height: 100%;object-fit: contain;object-position: 50% 50%;">
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

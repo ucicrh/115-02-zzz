@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        body {
+            padding: 20px;
+        }
+
+        .row {
+            width: 1200px;
+            height: 300px;
+            border: 1px solid black;
+            margin: 0 0 3rem 0;
+        }
+
+        .col {
+            background-color: #ffa;
+            margin: 10px;
+        }
+
+        .d-flex {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: stretch;
+        }
+
+        .flex-direction {
+            flex-direction: column;
+        }
+
+        .justify-content {
+            justify-content: flex-start;
+            /* 
+            flex-start
+            flex-end
+            center
+            space-between
+            space-around
+            space-evenly
+            */
+        }
+
+        .align-items {
+            align-items: stretch;
+            /* 
+            stretch
+            flex-start
+            flex-end
+            center
+            baseline
+            
+            */
+        }
+
+        .w1 {
+            width: 380px;
+        }
+
+        .h1 {
+            height: 130px;
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .align-self-start {
+            align-self: flex-start;
+        }
+
+        .align-self-center {
+            align-self: center;
+        }
+
+        .align-self-end {
+            align-self: flex-end;
+        }
+
+        .align-self-stretch {
+            align-self: stretch;
+        }
+
+        /* 
+        flex-grow: 0 伸展係數
+        flex-shrink: 1 收縮係數
+        flex-basis: auto 尺寸係數
+        */
+
+        .w2 {
+            width: 100px;
+        }
+
+        .flex-grow {
+            flex-grow: 1;
+        }
+
+        .w3 {
+            width: 500px;
+        }
+
+        .flex-shrink {
+            flex-shrink: 1;
+        }
+
+        .flex-basis {
+            flex-basis: 0;
+        }
+
+        .flex1 {
+            flex: 1;
+        }
+
+        .order-1 {
+            order: 1;
+        }
+
+        .order-2 {
+            order: 2;
+        }
+
+        .order-3 {
+            order: 3;
+        }
+
+        .row2 {
+            width: 1200px;
+            height: 600px;
+            background-color: #000;
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            /* align-content: center; */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .col2 {
+            margin: 10px;
+            background-color: #f00;
+            color: #fff;
+        }
+
+        .col2 img {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Flexbox</h1>
+    <p>flexbox 分爲2部分：彈性容器(flex container)與彈性項目(flex item)</p>
+
+    <h1>彈性盒設定</h1>
+    <h1>1.display:flex</h1>
+    <div class="row d-flex ">
+        <div class="col">flex item 01</div>
+        <div class="col">flex item 02</div>
+        <div class="col">flex item 03</div>
+    </div>
+
+    <h1>2.flex-direction</h1>
+    <div class="row d-flex flex-direction">
+        <div class="col">flex item 01</div>
+        <div class="col">flex item 02</div>
+        <div class="col">flex item 03</div>
+    </div>
+
+    <h2>3.決定主軸後，可以設定對齊的位置</h2>
+    <p>主軸對齊用 justify-content，交叉軸對齊用 align-items。</p>
+    <div class="row d-flex flex-direction justify-content align-items">
+        <div class="col">flex item 01</div>
+        <div class="col">flex item 02</div>
+        <div class="col">flex item 03</div>
+    </div>
+    <h2>4.flex-wrap，允許換行或不換行</h2>
+    <div class="row d-flex flex-direction justify-content align-items flex-wrap">
+        <div class="col w1 h1">flex item 01</div>
+        <div class="col w1 h1">flex item 02</div>
+        <div class="col w1 h1">flex item 03</div>
+        <div class="col w1 h1">flex item 01</div>
+        <div class="col w1 h1">flex item 02</div>
+        <div class="col w1 h1">flex item 03</div>
+    </div>
+
+    <h2>5.水平垂直置中</h2>
+    <div class="row" style="display: flex; justify-content: center; align-items: center;">
+        <div style="width: 100px;height: 100px;background-color: #333;"></div>
+    </div>
+
+    <h1>彈性項目設定</h1>
+    <h2>1. align-self 個別設定彈性項目的交叉軸對齊方式</h2>
+    <div class="row d-flex">
+        <div class="col align-self-start">flex item 01</div>
+        <div class="col align-self-center">flex item 02</div>
+        <div class="col align-self-end">flex item 03</div>
+        <div class="col align-self-stretch">flex item 03</div>
+    </div>
+
+    <h2>2. flex-grow</h2>
+    <p>flex-grow:0; 等於 flex:0 1 auto; flex:initial;</p>
+    <p>flex-grow:1; 等於 flex:1 1 auto; flex:auto;</p>
+    <div class="row d-flex">
+        <div class="col w2 flex-grow">flex item 01</div>
+        <div class="col w2 flex-grow">flex item 02</div>
+        <div class="col w2 flex-grow">flex item 03</div>
+    </div>
+    <h1>3. flex-shrink</h1>
+    <p>預設1</p>
+    <div class="row d-flex">
+        <div class="col w3 flex-shrink">flex item 01</div>
+        <div class="col w3 flex-shrink">flex item 02</div>
+        <div class="col w3 flex-shrink">flex item 03</div>
+    </div>
+    <h1>4. flex-basis</h1>
+    <p>預設 auto</p>
+    <div class="row d-flex">
+        <div class="col flex-basis">flex item 01</div>
+        <div class="col flex-basis">flex item 02</div>
+        <div class="col flex-basis">flex item 03</div>
+    </div>
+
+    <h1>5. flex 三合一屬性，一次設定grow, shrink, basis</h1>
+    <p> flex:0 = flex 0 1 0%</p>
+    <p> flex:1 = flex 1 1 0%</p>
+    <p> flex:initial = flex 1 1 auto</p>
+    <p> flex:auto = flex 1 1 auto</p>
+    <p> flex:none = flex 0 0 0%</p>
+    <div class="row d-flex">
+        <div class="col flex1">flex item 01</div>
+        <div class="col flex1">flex item 02</div>
+        <div class="col flex1">flex item 03</div>
+    </div>
+
+    <h2>6. 彈性項目順序</h2>
+    <div class="row d-flex">
+        <div class="col order-1">flex item 01</div>
+        <div class="col order-2">flex item 02</div>
+        <div class="col order-3">flex item 03</div>
+
+        <h1>align-content 設定</h1>
+        <div class="row2">
+            <div class="col2">
+                <img src="https://picsum.photos/300/200/?random=1">
+            </div>
+            <div class="col2">
+                <img src="https://picsum.photos/300/200/?random=2">
+            </div>
+            <div class="col2">
+                <img src="https://picsum.photos/300/200/?random=3">
+            </div>
+            <div class="col2">
+                <img src="https://picsum.photos/300/200/?random=4">
+            </div>
+            <div class="col2">
+                <img src="https://picsum.photos/300/200/?random=5">
+            </div>
+            <div class="col2">
+                <img src="https://picsum.photos/300/200/?random=6">
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

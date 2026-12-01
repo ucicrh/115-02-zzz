@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- 宣告文件類型為 HTML5，讓瀏覽器以標準模式解析頁面 -->
+<html lang="zh-TW">
+<!-- 根元素，lang="zh-TW" 告訴瀏覽器與螢幕閱讀器這是繁體中文 -->
+
+<head>
+    <!-- 頭部：放不顯示在頁面上的資訊，例如編碼、標題、樣式 -->
+    <meta charset="UTF-8">
+    <!-- 指定字元編碼為 UTF-8，否則中文可能顯示成亂碼 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 手機版視窗設定：寬度等於裝置寬度、初始縮放 1 倍 -->
+    <title>Document</title>
+    <!-- 瀏覽器分頁上顯示的標題（這裡是預設名稱，可改成 Flexbox） -->
+    <style>
+        /* 以下是頁面的 CSS 樣式 */
+
+        * {
+            /* 萬用選擇器：套用到所有元素 */
+            margin: 0;
+            /* 清除所有元素的外距，讓版面從零開始 */
+            padding: 0;
+            /* 清除所有元素的內距 */
+            list-style: none;
+            /* 清除列表的項目符號（ul/ol 的圓點或數字） */
+        }
+
+        body {
+            /* 選取 <body>，即頁面主體 */
+            padding: 20px;
+            /* 四周留 20px 空白，避免內容貼邊 */
+        }
+
+        .row {
+            /* 教學用的「容器框」，每一節的 flex 容器都用它 */
+            width: 1200px;
+            /* 固定寬度 1200px，超過視窗時會出現水平捲軸 */
+            height: 300px;
+            /* 固定高度 300px，讓 align-items 等效果看得清楚 */
+            border: 1px solid black;
+            /* 黑色 1px 實線邊框，標示容器範圍 */
+            margin: 0 0 3rem 0;
+            /* 上 0、右 0、下 3rem、左 0，讓各節之間有間距 */
+        }
+
+        .col {
+            /* 教學用的「項目方塊」，每個 flex item 都用它 */
+            background-color: #ffa;
+            /* 淡黃色背景，方便看出項目的範圍 */
+            margin: 10px;
+            /* 四周 10px 外距，項目之間不會緊貼 */
+        }
+
+        .d-flex {
+            /* 自訂的 flex 容器樣式類別 */
+            display: flex;
+            /* 把元素變成彈性容器，子元素自動成為 flex item */
+            flex-direction: row;
+            /* 主軸為水平方向，由左到右排列（預設值） */
+            flex-wrap: wrap;
+            /* 項目超出一行時允許換行（預設是 nowrap 不換行） */
+            justify-content: flex-start;
+            /* 主軸對齊：靠起點（左邊）對齊 */
+            align-items: stretch;
+            /* 交叉軸對齊：項目拉伸到和容器等高（前提是沒有設定高度） */
+        }
+
+        .flex-direction {
+            /* 第 2 節用的類別，用來切換主軸方向 */
+            flex-direction: column;
+            /* 主軸改為垂直方向，項目由上往下排列 */
+        }
+
+        .justify-content {
+            /* 第 3 節用的類別，示範主軸對齊 */
+            justify-content: flex-start;
+            /* 目前設為起點對齊；註解列出其他可選值 */
+            /*
+            flex-start      起點對齊
+            flex-end        終點對齊
+            center          置中
+            space-between   兩端對齊，項目間距平均
+            space-around    每個項目兩側留等量空間
+            space-evenly    所有空隙完全相同
+            */
+        }
+
+        .align-items {
+            /* 第 3 節用的類別，示範交叉軸對齊 */
+            align-items: stretch;
+            /* 目前設為拉伸；註解列出其他可選值 */
+            /*
+            stretch     拉伸到容器高度
+            flex-start  靠交叉軸起點（上方）對齊
+            flex-end    靠交叉軸終點（下方）對齊
+            center      置中
+            baseline    依文字基線對齊
+            */
+        }
+
+        .w1 {
+            /* 第 4 節用的寬度類別 */
+            width: 380px;
+            /* 固定寬度 380px，三個就是 1140px，加上多個外距後超出 1200px 會換行 */
+        }
+
+        .h1 {
+            /* 第 4 節用的高度類別 */
+            height: 130px;
+            /* 固定高度 130px */
+        }
+
+        .flex-wrap {
+            /* 獨立的換行類別（與 .d-flex 內的 flex-wrap 效果相同） */
+            flex-wrap: wrap;
+            /* 允許項目換行 */
+        }
+
+        .align-self-start {
+            /* 單一項目覆寫交叉軸對齊 */
+            align-self: flex-start;
+            /* 此項目靠上對齊，不受容器 align-items 影響 */
+        }
+
+        .align-self-center {
+            /* 單一項目置中 */
+            align-self: center;
+            /* 此項目在交叉軸上置中 */
+        }
+
+        .align-self-end {
+            /* 單一項目靠下對齊 */
+            align-self: flex-end;
+            /* 此項目靠交叉軸終點（下方）對齊 */
+        }
+
+        .align-self-stretch {
+            /* 單一項目拉伸 */
+            align-self: stretch;
+            /* 此項目拉伸到容器高度 */
+        }
+
+        /*
+        flex-grow: 0 伸展係數   有剩餘空間時，項目放大的比例（0 為不放大）
+        flex-shrink: 1 收縮係數 空間不足時，項目縮小的比例（1 為預設會縮小）
+        flex-basis: auto 尺寸係數 項目在分配空間前的基準大小
+        */
+        /* 上面是三個 flex 項目屬性的說明註解，不影響樣式 */
+
+        .w2 {
+            /* 第 1 節 flex-grow 示範用的寬度 */
+            width: 100px;
+            /* 基準寬度 100px，之後會依 flex-grow 再放大 */
+        }
+
+        .flex-grow {
+            /* 讓項目參與剩餘空間的分配 */
+            flex-grow: 1;
+            /* 伸展係數 1，三個項目平均分配剩餘空間 */
+        }
+
+        .w3 {
+            /* 第 2 節 flex-shrink 示範用的寬度 */
+            width: 500px;
+            /* 三個 500px 相加為 1500px，超過 1200px，需要縮小 */
+        }
+
+        .flex-shrink {
+            /* 已修正：加上點號 "."，成為類別選擇器，可套用到 class="flex-shrink" */
+            flex-shrink: 1;
+            /* 收縮係數 1，空間不足時項目會按比例縮小 */
+        }
+
+        .flex-basis {
+            /* 第 3 節 flex-basis 示範用的類別 */
+            flex-basis: 0;
+            /* 基準尺寸設為 0，項目的寬度完全由剩餘空間分配決定 */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 主體：頁面上實際看得到的內容 -->
+    <h1>Flexbox</h1>
+    <!-- 頁面大標題 -->
+    <p>flexbox 分爲2部分：彈性容器(flex container)與彈性項目(flex item)</p>
+    <!-- 概念說明：flexbox 由「容器」與「項目」兩部分組成 -->
+
+    <h1>彈性盒設定</h1>
+    <!-- 第一大節標題：容器屬性 -->
+    <h1>1.display:flex</h1>
+    <!-- 第 1 小節：display: flex -->
+    <div class="row d-flex ">
+        <!-- 容器：同時套用 .row（尺寸、框線）與 .d-flex（flex 設定） -->
+        <div class="col">flex item 01</div>
+        <!-- 第一個項目，使用預設的 flex 行為 -->
+        <div class="col">flex item 02</div>
+        <!-- 第二個項目 -->
+        <div class="col">flex item 03</div>
+        <!-- 第三個項目 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h1>2.flex-direction</h1>
+    <!-- 第 2 小節：flex-direction -->
+    <div class="row d-flex flex-direction">
+        <!-- 容器加上 .flex-direction，主軸由水平改為垂直 -->
+        <div class="col">flex item 01</div>
+        <!-- 項目由上往下排列 -->
+        <div class="col">flex item 02</div>
+        <!-- 項目 -->
+        <div class="col">flex item 03</div>
+        <!-- 項目 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h2>3.決定主軸後，可以設定對齊的位置</h2>
+    <!-- 第 3 小節標題：主軸確定後，設定對齊 -->
+    <p>主軸對齊用 justify-content，交叉軸對齊用 align-items。</p>
+    <!-- 說明：justify-content 管主軸，align-items 管交叉軸 -->
+    <div class="row d-flex flex-direction justify-content align-items">
+        <!-- 容器加上主軸與交叉軸對齊類別（目前皆為預設值，效果與上一節相同） -->
+        <div class="col">flex item 01</div>
+        <!-- 項目 -->
+        <div class="col">flex item 02</div>
+        <!-- 項目 -->
+        <div class="col">flex item 03</div>
+        <!-- 項目 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h2>4.flex-wrap，允許換行或不換行</h2>
+    <!-- 第 4 小節標題：換行控制 -->
+    <div class="row d-flex flex-direction justify-content align-items flex-wrap">
+        <!-- 容器加上 .flex-wrap。注意：.flex-direction 仍在，因此項目是「垂直」排列，換行會發生在欄方向 -->
+        <div class="col w1 h1">flex item 01</div>
+        <!-- 寬 380px、高 130px 的項目 -->
+        <div class="col w1 h1">flex item 02</div>
+        <!-- 同上 -->
+        <div class="col w1 h1">flex item 03</div>
+        <!-- 同上 -->
+        <div class="col w1 h1">flex item 01</div>
+        <!-- 第 4 個項目，文字與第 1 個重複，屬於重複的範例內容 -->
+        <div class="col w1 h1">flex item 02</div>
+        <!-- 第 5 個項目 -->
+        <div class="col w1 h1">flex item 03</div>
+        <!-- 第 6 個項目 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h2>5.水平垂直置中</h2>
+    <!-- 第 5 小節標題：水平垂直置中 -->
+    <div class="row" style="display: flex; justify-content: center; align-items: center;">
+        <!-- 容器不用 class，直接用行內樣式：主軸與交叉軸都置中，就能達到水平垂直置中 -->
+        <div style="width: 100px;height: 100px;background-color: #333;"></div>
+        <!-- 100x100 深灰色方塊，置於容器正中央 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h1>彈性項目設定</h1>
+    <!-- 第二大節標題：項目屬性 -->
+    <h2>1. align-self 個別設定彈性項目的交叉軸對齊方式</h2>
+    <!-- 第 1 小節：align-self，單一項目覆寫交叉軸對齊 -->
+    <div class="row d-flex">
+        <!-- 容器使用預設的 align-items: stretch -->
+        <div class="col align-self-start">flex item 01</div>
+        <!-- 此項目靠上對齊 -->
+        <div class="col align-self-center">flex item 02</div>
+        <!-- 此項目置中 -->
+        <div class="col align-self-end">flex item 03</div>
+        <!-- 此項目靠下對齊 -->
+        <div class="col align-self-stretch">flex item 03</div>
+        <!-- 此項目拉伸；文字「flex item 03」與上一個重複，屬於範例內容 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h2>flex-grow</h2>
+    <!-- 第 1 小節：flex-grow，有剩餘空間時的放大比例 -->
+    <p>flex-grow:0; 等於 flex:0 1 auto; flex:initial;</p>
+    <!-- 說明：flex-grow 0 的簡寫與 initial 等價 -->
+    <p>flex-grow:1; 等於 flex:1 1 auto; flex:auto;</p>
+    <!-- 說明：flex-grow 1 的簡寫與 auto 等價 -->
+    <div class="row d-flex">
+        <!-- 容器 -->
+        <div class="col w2 flex-grow">flex item 01</div>
+        <!-- 基準寬 100px，套用 flex-grow:1，與其他項目平分剩餘空間。已移除無對應樣式的 flexgrow 類別 -->
+        <div class="col w2 flex-grow">flex item 02</div>
+        <!-- 同上 -->
+        <div class="col w2 flex-grow">flex item 03</div>
+        <!-- 同上 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h1>2. flex-shrink</h1>
+    <!-- 第 2 小節：flex-shrink，空間不足時的縮小比例 -->
+    <p>預設1</p>
+    <!-- 說明：flex-shrink 預設為 1 -->
+    <div class="row d-flex">
+        <!-- 容器 -->
+        <div class="col w3 flex-shrink">flex item 01</div>
+        <!-- 寬 500px，三個共 1500px 超過容器 1200px，因此會縮小。縮小由 .flex-shrink（flex-shrink: 1）提供，也與預設值相同 -->
+        <div class="col w3 flex-shrink">flex item 02</div>
+        <!-- 同上 -->
+        <div class="col w3 flex-shrink">flex item 03</div>
+        <!-- 同上 -->
+    </div>
+    <!-- 容器結束 -->
+
+    <h1>3. flex-basis</h1>
+    <!-- 第 3 小節：flex-basis，項目分配空間前的基準尺寸 -->
+    <p>預設 auto</p>
+    <!-- flex-basis 預設值為 auto -->
+
+    <div class="row d-flex">
+        <!-- 容器 -->
+        <div class="col flex-basis">flex item 01</div>
+        <!-- 基準尺寸為 0，寬度完全依剩餘空間分配（此處 flex-grow 為 0，因此會依 flex-shrink 收縮） -->
+        <div class="col flex-basis">flex item 02</div>
+        <!-- 同上 -->
+        <div class="col flex-basis">flex item 03</div>
+        <!-- 同上 -->
+    </div>
+    <!-- 容器結束 -->
+</body>
+<!-- 主體結束 -->
+
+</html>
+<!-- 根元素結束 -->

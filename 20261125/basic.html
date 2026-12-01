@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <!-- {{ }} 用文字顯示資料 = js .innerText -->
+        <h1>網站標題: {{ title }}</h1>
+        <!-- v-html 用 html 顯示資料 = js .innerHTML -->
+        <div>{{ img }}</div>
+        <div v-html="img"></div>
+        <!-- 判斷式，符合才顯示，不符合不會在 dom 上 -->
+        <p v-if="num === 10">數字 = 10</p>
+        <p v-else-if="num > 10">數字 > 10</p>
+        <p v-else>數字 < 10</p>
+                <!-- 判斷式，符合才顯示，不符合 display none -->
+                <p v-show="num === 10">數字 = 10</p>
+                <!--
+      v-for="值 in 陣列"
+      v-for="(值, 索引) in 陣列"
+    -->
+                <ul>
+                    <li v-for="value in drinks">
+                        {{ value }}
+                    </li>
+                </ul>
+                <ul>
+                    <li v-for="(value, index) in drinks">
+                        {{ index }} - {{ value }}
+                    </li>
+                </ul>
+                <!--
+      v-if 和 v-for 不能在同一個標籤上
+      需要使用 template 輔助
+      template 不會顯示成任何標籤，只能用 v-if 和 v-for
+    -->
+                <!-- 先跑迴圈，符合的才顯示 -->
+                <ul>
+                    <template v-for="(value, index) in drinks">
+                        <li v-if="index !== 0">
+                            {{ index }} - {{ value }}
+                        </li>
+                    </template>
+                </ul>
+                <!-- 符合的才跑迴圈 -->
+                <ul>
+                    <template v-if="num === 10">
+                        <li v-for="(value, index) in drinks">
+                            {{ index }} - {{ value }}
+                        </li>
+                    </template>
+                </ul>
+                <!-- 迴圈需要顯示多個標籤，但不想包 div 時，也可以用 template -->
+                <template v-for="(value, index) in drinks">
+                    <p>{{ index }}</p>
+                    <p>{{ value }}</p>
+                </template>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    title: 'ABCD',
+                    img: '<img src="https://github.com/vuejs.png" width="100">',
+                    num: 11,
+                    drinks: ['50嵐', '得正', 'coco']
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

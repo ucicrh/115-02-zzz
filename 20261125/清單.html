@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <form @submit.prevent="addItem">
+            <input type="text" v-model="input" :style="{ outline: inputOutline }">
+            <input type="submit" value="新增">
+        </form>
+        <hr>
+        <ul>
+            <li v-for="(item, index) in list">
+                <input type="checkbox" v-model="item.done">
+                <del v-if="item.done">{{ item.name }}</del>
+                <template v-else>{{ item.name }}</template>
+                <input type="button" value="x" @click="delItem(index)">
+            </li>
+        </ul>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    input: '',
+                    list: []
+                }
+            },
+            methods: {
+                addItem() {
+                    if (this.input.length < 3) return
+
+                    this.list.push({
+                        name: this.input,
+                        done: false
+                    })
+
+                    this.input = ''
+                },
+                delItem(index) {
+                    this.list.splice(index, 1)
+                }
+            },
+            computed: {
+                inputOutline() {
+                    if (this.input.length === 0) {
+                        return ''
+                    } else if (this.input.length < 3) {
+                        return '2px solid red'
+                    } else {
+                        return '2px solid green'
+                    }
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0 auto;
+            padding: 0;
+            text-align: center;
+            vertical-align: middle;
+            box-sizing: border-box;
+        }
+
+        #main {
+            width: 100%;
+            position: relative;
+        }
+
+        .item {
+            width: 80%;
+
+            img {
+                /* height: 200px; */
+                width: 60%;
+            }
+
+            h3 {
+                text-align: left;
+            }
+
+        }
+
+        @media (min-width: 768px) {
+
+            .item,
+            hr {
+                transition: 3s;
+            }
+
+            #main {
+                aspect-ratio: 2000 / 950;
+
+                .item {
+
+                    position: absolute;
+                    text-align: center;
+
+                    h1 {
+                        font-size: 1.2em;
+                    }
+
+                    h2 {
+                        font-size: 1.1em;
+                    }
+
+                    h3 {
+                        text-align: center;
+                    }
+
+                    p {
+                        display: none;
+                    }
+
+                    .p1 {
+                        display: block;
+                    }
+
+                }
+
+                .html5 {
+                    left: 10%;
+                    top: 10%;
+                    width: 10%;
+
+                    img {
+                        width: 80%;
+                    }
+                }
+
+                .css3 {
+                    left: 30%;
+                    top: 5%;
+                    width: 10%;
+
+                    img {
+                        width: 80%;
+                    }
+                }
+
+                .js {
+                    left: 15%;
+                    top: 30%;
+                    width: 10%;
+
+                    img {
+                        width: 80%;
+                    }
+                }
+
+                .jq {
+                    left: 30%;
+                    top: 50%;
+                    width: 10%;
+
+                    img {
+                        width: 80%;
+                    }
+                }
+
+                .wda {
+                    left: 35%;
+                    top: 25%;
+                    width: 40%;
+
+                    img {
+                        width: 40%;
+                    }
+                }
+
+                .bs {
+                    left: 70%;
+                    top: 5%;
+                    width: 10%;
+
+                    img {
+                        width: 80%;
+                    }
+                }
+
+                .sass {
+                    left: 80%;
+                    top: 25%;
+                    width: 10%;
+
+                    img {
+                        width: 80%;
+                    }
+                }
+
+                .vue {
+                    left: 75%;
+                    top: 50%;
+                    width: 10%;
+
+                    img {
+                        width: 80%;
+                    }
+                }
+
+                .hr1 {
+                    left: 38%;
+                    top: 25%;
+                    width: 10%;
+                    position: absolute;
+                    transform: rotate(40deg);
+                    border: 0;
+                    height: 2px;
+                    background: #ddd;
+                }
+
+                .hr2 {
+                    left: 20%;
+                    top: 30%;
+                    width: 25%;
+                    position: absolute;
+                    transform: rotate(15deg);
+                    border: 0;
+                    height: 2px;
+                    background: #ddd;
+                }
+
+                .hr3 {
+                    left: 26%;
+                    top: 41%;
+                    width: 19%;
+                    position: absolute;
+                    transform: rotate(357deg);
+                    border: 0;
+                    height: 2px;
+                    background: #ddd;
+                }
+
+                .hr4 {
+                    left: 39%;
+                    top: 50%;
+                    width: 5%;
+                    position: absolute;
+                    transform: rotate(326deg);
+                    border: 0;
+                    height: 2px;
+                    background: #ddd;
+                }
+
+                .hr5 {
+                    left: 61%;
+                    top: 22%;
+                    width: 10%;
+                    position: absolute;
+                    transform: rotate(326deg);
+                    border: 0;
+                    height: 2px;
+                    background: #ddd;
+                }
+
+                .hr6 {
+                    left: 65%;
+                    top: 34%;
+                    width: 15%;
+                    position: absolute;
+                    transform: rotate(352deg);
+                    border: 0;
+                    height: 2px;
+                    background: #ddd;
+                }
+
+                .hr7 {
+                    left: 67%;
+                    top: 50%;
+                    width: 10%;
+                    position: absolute;
+                    transform: rotate(32deg);
+                    border: 0;
+                    height: 2px;
+                    background: #ddd;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <section class="item wda">
+            <img src="./wda.png" alt="泰山職訓局" title="泰山職訓局">
+            <h1>泰山職訓局</h1>
+            <h2>從零開始的網頁設計課程</h2>
+            <p class="p1">轉職網頁開發人員　掌握就業必備職能<br>由淺入深學習技術　強化職場的競爭力</p>
+        </section>
+        <hr class="hr1">
+        <section class="item html5">
+            <img src="./html.png" alt="HTML5" title="HTML5">
+            <h3>HTML5</h3>
+            <p>是HTML最新的修訂版本，由全球資訊網協會（W3C）於2014年10月完成標準制定[2][3]。目標是取代1999年所制定的HTML 4.01和XHTML
+                1.0標準，以期能在網際網路應用迅速發展的時候，使網路標準達到符合當代的網路需求。廣義論及HTML5時，實際指的是包括HTML、CSS和JavaScript在內的一套技術組合。它希望能夠減少網頁瀏覽器對於需要外掛程式的豐富性網路應用服務（Plug-in-Based
+                Rich Internet Application，RIA），例如：Adobe Flash、Microsoft Silverlight與Oracle
+                JavaFX的需求，並且提供更多能有效加強網路應用的標準集。
+            </p>
+        </section>
+        <hr class="hr2">
+        <section class="item css3">
+            <img src="./css.png" alt="CSS3" title="CSS3">
+            <h3>CSS3</h3>
+            <p>CSS3標準已部分公布，但仍未全部制訂完畢，還會有其它新內容繼續加入。W3C網站上有專頁展示CSS3發展的進展[19]。
+
+
+                CSS3的標誌。
+                CSS3分成了不同類別，稱為「modules」。而每一個「modules」都有於CSS2中額外增加的功能，以及向下相容。CSS3早於1999年已經開始制訂。[20]直到2011年6月7日，CSS 3
+                Color
+                Module終於發布為W3C Recommendation。[21]
+
+                CSS3裡增加了不少功能，如：「border-radius」、「text-shadow」、「transform」以及「transition」。CSS3亦支援動畫（animation）及立體（preserved-3d）。
+
+                部分屬性（例如旋轉類屬性（如：transform），動畫類屬性，立體類屬性），由於現時不同瀏覽器支援程度不同，需要加上不同的瀏覽器前綴來區分。</p>
+        </section>
+        <hr class="hr3">
+        <section class="item js">
+            <img src="./js.png" alt="JavaScript" title="JavaScript">
+            <h3>JavaScript</h3>
+            <p>JavaScript（通常縮寫為JS）是一門基於原型和頭等函式的多範式進階直譯程式語言[9][10]，它支援物件導向程式設計、指令式編程和函數式程式設計。它提供方法來操控文字、陣列、日期以及正規表示式等。不支援I/O，比如網路、儲存和圖形等，但這些都可以由它的宿主環境提供支援。它由Ecma透過ECMAScript實作語言的標準化[9]。目前，它被世界上的絕大多數網站所使用，也被世界主流瀏覽器（Chrome、Firefox、Safari和Opera）所支援。
+            </p>
+        </section>
+        <hr class="hr4">
+        <section class="item jq">
+            <img src="./jq.png" alt="jQuery" title="jQuery">
+            <h3>jQuery</h3>
+            <p>jQuery是一套跨瀏覽器的JavaScript函式庫，用於簡化HTML與JavaScript之間的操作。[2]約翰·雷西格（John Resig）在2006年1月的BarCamp
+                NYC上釋出了第一個版本。目前由Dave Methvin領導的團隊進行開發。全球前10,000個訪問最高的網站中，有65%使用了jQuery，是曾經最受歡迎的JavaScript函式庫[3][4]。</p>
+        </section>
+        <hr class="hr5">
+        <section class="item bs">
+            <img src="./bs.png" alt="Bootstrap" title="Bootstrap">
+            <h3>Bootstrap</h3>
+            <p>Bootstrap是一組用於網站和網路應用程式開發的開源前端框架，包括HTML、CSS及JavaScript的框架，提供字體排印、表單、按鈕、導航及其他各種元件及Javascript擴充套件，旨在使動態網頁和Web應用的開發更加容易。
+            </p>
+        </section>
+        <hr class="hr6">
+        <section class="item sass">
+            <img src="./sass.png" alt="Sass" title="Sass">
+            <h3>Sass</h3>
+            <p>Sass是一個將指令碼解析成CSS的手稿語言，即SassScript。Sass包括兩套語法。最開始的語法叫做「縮排語法」，與Haml類似[5]，使用縮排來區分代碼塊，並且用換行將不同規則分隔開。而較新的語法叫做「SCSS」，使用和CSS一樣的塊語法，即使用大括號將不同的規則分開，使用分號將具體的樣式分開。通常情況下，這兩套語法通過.sass和.scss兩個副檔名區分開。
+            </p>
+        </section>
+        <hr class="hr7">
+        <section class="item vue">
+            <img src="./vue.png" alt="Vue.js" title="Vue.js">
+            <h3>Vue.js</h3>
+            <p>Vue.js是一款JavaScript前端框架，旨在更好地組織與簡化Web開發。Vue所關注的核心是MVC模式中的視圖層，同時，它也能方便地取得資料更新，並通過組件內部特定的方法實現視圖與模型的互動。</p>
+        </section>
+    </div>
+</body>
+
+</html>
