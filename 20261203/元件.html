@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <Counter></Counter>
+        <Counter></Counter>
+        <Counter></Counter>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script type="text/x-template" id="counter">
+    <input type="button" :value="num" @click="num++">
+  </script>
+    <script>
+        const { ref } = Vue
+
+        // const app = Vue.createApp()
+        // app.component()
+        // app.mount('#app')
+
+        Vue.createApp({})
+            .component('Counter', {
+                // 定義元件的 HTML 部分
+                // template: `<input type="button" :value="num" @click="num++">`
+                template: '#counter',
+                setup() {
+                    const num = ref(0)
+                    return {
+                        num
+                    }
+                }
+            })
+            .mount('#app')
+    </script>
+</body>
+
+</html>

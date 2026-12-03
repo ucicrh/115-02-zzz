@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div id="app">
+    <form @submit.prevent="addItem">
+      <input type="text" v-model="input" :style="{ outline: inputOutline }">
+      <input type="submit" value="新增">
+    </form>
+    <hr>
+    <input type="text" v-model="search">
+    <hr>
+    <input type="button" value="全部已完成" @click="doneItem(true)">
+    <input type="button" value="全部未完成" @click="doneItem(false)">
+    <input type="button" value="全部刪除" @click="clear">
+    <hr>
+    <ul>
+      <li v-for="(item, index) in filterList">
+        <input type="checkbox" v-model="item.done">
+        <del v-if="item.done">{{ item.name }}</del>
+        <template v-else>{{ item.name }}</template>
+        <input type="button" value="x" @click="delItem(item.id)">
+      </li>
+    </ul>
+  </div>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { ref, reactive, computed, watch, onMounted } = Vue
+    Vue.createApp({
+      setup() {
+        // 區分變數是不是響應式
+        // 響應式: computed、watch、HTML 會用到、變動的時候其他東西跟著變
+        // 宣告變數方式
+        // 響應式 ref: 所有資料型態，使用時加 .value
+        // 響應式 reactive: 陣列、物件，使用時不加 .value，可以深層監聽
+        // 非響應式: 一般變數宣告
+        const input = ref('')
+        const list = reactive([])
+        const search = ref('')
+        let id = 1
+
+        const addItem = () => {
+          if (input.value.length < 3) return
+
+          list.push({
+            name: input.value,
+            done: false,
+            id: id++
+          })
+
+          input.value = ''
+        }
+
+        const delItem = (id) => {
+          const index = list.findIndex(item => {
+            return item.id === id
+          })
+          list.splice(index, 1)
+        }
+
+        const doneItem = (value) => {
+          list.forEach(item => {
+            item.done = value
+          })
+        }
+
+        const clear = () => {
+          list.splice(0, list.length)
+        }
+
+        const inputOutline = computed(() => {
+          if (input.value.length === 0) {
+            return ''
+          } else if (input.value.length < 3) {
+            return '2px solid red'
+          } else {
+            return '2px solid green'
+          }
+        })
+
+        const filterList = computed(() => {
+          return list.filter(item => {
+            return item.name.includes(search.value)
+          })
+        })
+
+        watch(input, (newValue, oldValue) => {
+          console.log(newValue, oldValue)
+        })
+
+        // 不用設定 deep: true，因為 reactive 有深層監聽
+        watch(list, (newValue, oldValue) => {
+          localStorage.vuelist = JSON.stringify(list)
+        })
+
+        onMounted(() => {
+          list.push(...JSON.parse(localStorage.vuelist || '[]'))
+          if (list.length > 0) {
+            id = list.at(-1).id + 1
+          }
+        })
+
+        // 把所有 HTML 會用到的東西放進 return
+        return {
+          input, search,
+          addItem, delItem, doneItem, clear,
+          inputOutline, filterList
+        }
+      }
+    }).mount('#app')
+  </script>
+</body>
+
+</html>

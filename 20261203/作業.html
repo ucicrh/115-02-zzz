@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="app">
+    <form @submit.prevent="addItem">
+      <input type="text" v-model="input" :style="{ outline: inputOutline }">
+      <input type="submit" value="新增">
+    </form>
+    <hr>
+    <input type="text" v-model="search">
+    <hr>
+    <input type="button" value="全部已完成" @click="doneItem(true)">
+    <input type="button" value="全部未完成" @click="doneItem(false)">
+    <input type="button" value="全部刪除" @click="clear">
+    <hr>
+    <ul>
+      <li v-for="(item, index) in filterList">
+        <input type="checkbox" v-model="item.done">
+        <del v-if="item.done">{{ item.name }}</del>
+        <template v-else>{{ item.name }}</template>
+        <input type="button" value="x" @click="delItem(item.id)">
+      </li>
+    </ul>
+  </div>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    Vue.createApp({
+      data () {
+        return {
+          input: '',
+          list: [],
+          search: '',
+          id: 1
+        }
+      },
+      methods: {
+        addItem () {
+          if (this.input.length < 3) return
+
+          this.list.push({
+            name: this.input,
+            done: false,
+            id: this.id++
+          })
+
+          this.input = ''
+        },
+        delItem (id) {
+          const index = this.list.findIndex(item => {
+            return item.id === id
+          })
+          this.list.splice(index, 1)
+        },
+        doneItem (value) {
+          this.list.forEach(item => {
+            item.done = value
+          })
+        },
+        clear () {
+          this.list = []
+        }
+      },
+      computed: {
+        inputOutline () {
+          if (this.input.length === 0) {
+            return ''
+          } else if (this.input.length < 3) {
+            return '2px solid red'
+          } else {
+            return '2px solid green'
+          }
+        },
+        filterList () {
+          return this.list.filter(item => {
+            return item.name.includes(this.search)
+          })
+        }
+      },
+      // 當指定的資料變更時會執行
+      watch: {
+        input (newValue, oldValue) {
+          console.log(newValue, oldValue)
+        },
+        // watch 預設只能淺層監聽，深層要設定 deep: true
+        // 設定 deep true 後，只要沒有替換陣列本身，new 和 old 會都是新的
+        // https://zh-hk.vuejs.org/guide/essentials/watchers.html#eager-watchers
+        list: {
+          handler (newValue, oldValue) {
+            localStorage.vuelist = JSON.stringify(this.list)
+          },
+          deep: true
+        }
+      },
+      mounted () {
+        this.list = JSON.parse(localStorage.vuelist || '[]')
+        if (this.list.length > 0) {
+          this.id = this.list.at(-1).id + 1
+        }
+      }
+    }).mount('#app')
+  </script>
+</body>
+</html>
