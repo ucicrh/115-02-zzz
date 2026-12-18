@@ -1,0 +1,22 @@
+{
+  // F5 除錯：可以在 game/engine.js 下中斷點
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "除錯 LINE 後端",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/index.js",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "除錯 終端機試玩",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/cli.js",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

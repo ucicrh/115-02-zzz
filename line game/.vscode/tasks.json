@@ -1,0 +1,45 @@
+{
+  // Ctrl+Shift+P → Tasks: Run Task；或 Ctrl+Shift+B 執行「全部啟動」
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. llama-server（Qwen4）",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", "${workspaceFolder}\\..\\llama\\qwen4.bat"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "game" }
+    },
+    {
+      "label": "2. LINE 後端（自動重啟）",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "game" }
+    },
+    {
+      "label": "3. ngrok 對外公開 3000",
+      "type": "shell",
+      "command": "ngrok http 3000",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "game" }
+    },
+    {
+      "label": "全部啟動",
+      "dependsOn": ["1. llama-server（Qwen4）", "2. LINE 後端（自動重啟）", "3. ngrok 對外公開 3000"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "終端機試玩（不用 LINE）",
+      "type": "npm",
+      "script": "cli",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "focus": true }
+    }
+  ]
+}
