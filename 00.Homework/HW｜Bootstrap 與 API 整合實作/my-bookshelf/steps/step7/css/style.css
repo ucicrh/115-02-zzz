@@ -1,0 +1,107 @@
+/* 顏色集中在這裡，想換配色只要改這一區 */
+:root {
+  --ink: #1d2b2a;
+  --wall: #dfe9e6;
+  --wood: #a8713f;
+  --want: #46618c;
+  --reading: #955800;
+  --done: #1f5c4d;
+  --bookmark: #ffdf80;
+}
+
+body { color: var(--ink); background: #fff; }
+
+h1, .spine-title { font-family: "LXGW WenKai TC", "DFKai-SB", "BiauKai", serif; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700; }
+
+/* 覆寫 Bootstrap 的主要按鈕顏色 */
+.btn-primary {
+  --bs-btn-bg: var(--done); --bs-btn-border-color: var(--done);
+  --bs-btn-hover-bg: #174639; --bs-btn-hover-border-color: #174639;
+  --bs-btn-active-bg: #174639; --bs-btn-active-border-color: #174639;
+  --bs-btn-disabled-bg: #6d8f86; --bs-btn-disabled-border-color: #6d8f86;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--done); --bs-btn-border-color: var(--done);
+  --bs-btn-hover-bg: var(--done); --bs-btn-hover-border-color: var(--done);
+  --bs-btn-active-bg: var(--done); --bs-btn-active-border-color: var(--done);
+}
+.nav-tabs .nav-link { color: var(--ink); }
+.nav-tabs .nav-link.active { font-weight: 700; }
+
+/* ---------- 書架 ---------- */
+.shelf-area { background: var(--wall); }
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 250px;
+  margin-top: 1rem;
+  padding: 0 16px;
+  overflow-x: auto;              /* 書太多時左右滑動，不會撐破版面 */
+  border-bottom: 14px solid var(--wood);
+}
+
+.spine {
+  position: relative;
+  flex: none;
+  height: 205px;
+  padding: 14px 0 10px;
+  color: #fff;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+}
+.spine:nth-child(3n + 2) { height: 222px; }
+.spine:nth-child(3n) { height: 190px; }
+.spine:hover { filter: brightness(1.15); }
+.spine:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+
+.spine-title {
+  display: block;
+  height: 100%;
+  margin: 0 auto;
+  writing-mode: vertical-rl;     /* 文字直排，像真的書背 */
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spine-bookmark {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 5px;
+  background: var(--bookmark);
+}
+
+.shelf-hint { margin: 0; padding: .6rem 0 1rem; font-size: .875rem; }
+
+/* 三種閱讀狀態的顏色：書背、標籤、進度條共用 */
+.status-want { background-color: var(--want); }
+.status-reading { background-color: var(--reading); }
+.status-done { background-color: var(--done); }
+
+/* ---------- 書籍卡片 ---------- */
+.book-card { border-radius: 4px; }
+.book-info { min-width: 0; }     /* 讓很長的書名可以換行，不撐破卡片 */
+.book-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .15rem; overflow-wrap: anywhere; }
+.book-author, .book-note { overflow-wrap: anywhere; }
+.book-note { white-space: pre-line; }
+.book-rating { color: var(--reading); letter-spacing: .1em; }
+.progress { height: 8px; }
+
+.cover {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 124px;
+  overflow: hidden;
+  color: #56706a;
+  background: var(--wall);
+  font-size: .8rem;
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; }

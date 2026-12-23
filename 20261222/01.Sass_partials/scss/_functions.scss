@@ -1,0 +1,21 @@
+/* 函式 --------------------------------------------------------*/
+// px 轉 rem 函式，$base 預設值為 16px
+@function rem($value, $base: 16px) {
+  // 沒寫單位(例如 rem(24))，自動補上 px
+  @if math.is-unitless($value) {
+    $value: $value * 1px;
+  }
+  // rem(24) -> 24px/16px = 1.5 * 1rem -> 1.5rem
+  @return math.div($value, $base) * 1rem;
+}
+
+// 行距 px 轉成無單位行高
+@function line-height($leading, $font-size) {
+  @return math.div($leading, $font-size);
+}
+
+// 扣掉間距後的欄寬
+// 如果是 3 欄，公式 = (100% - 2 * $gap) / 3 = 32%
+@function col-width($columns, $gap: 2%) {
+  @return math.div(100% - $gap * ($columns - 1), $columns);
+}

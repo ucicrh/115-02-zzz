@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的遊戲櫃｜找遊戲與遊玩進度</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@800&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- 遊戲櫃：每一款遊戲是一個盒子，由 ui.js 的 renderShelf() 產生 -->
+  <header class="shelf-area">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 pt-4">
+        <div>
+          <h1 class="mb-1">我的遊戲櫃</h1>
+          <p id="summary" class="mb-0">把想玩的遊戲放上來，記下玩到哪裡。</p>
+        </div>
+        <button id="goSearchBtn" type="button" class="btn btn-primary">找遊戲來加入</button>
+      </div>
+      <div id="shelf" class="shelf"></div>
+      <p class="shelf-hint">平均遊玩時數越長，盒子越寬；黃色線越長，代表完成度越高。點盒子可以更新進度。</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+
+    <!-- 兩個分頁：Bootstrap Tabs -->
+    <ul class="nav nav-tabs mb-4" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button id="listTab" class="nav-link active" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#listPane" aria-controls="listPane" aria-selected="true">我的遊戲</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button id="searchTab" class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#searchPane" aria-controls="searchPane" aria-selected="false">找遊戲</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- 分頁一：我的遊戲 -->
+      <section id="listPane" class="tab-pane fade show active" role="tabpanel" aria-labelledby="listTab">
+        <div id="filters" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="依遊玩狀態篩選">
+          <button type="button" class="btn btn-outline-secondary active" data-filter="all">全部</button>
+          <button type="button" class="btn btn-outline-secondary" data-filter="want">想玩</button>
+          <button type="button" class="btn btn-outline-secondary" data-filter="playing">遊玩中</button>
+          <button type="button" class="btn btn-outline-secondary" data-filter="done">玩完</button>
+        </div>
+        <div id="listStatus" aria-live="polite"></div>
+        <div id="gameList" class="row g-3"></div>
+      </section>
+
+      <!-- 分頁二：找遊戲 -->
+      <section id="searchPane" class="tab-pane fade" role="tabpanel" aria-labelledby="searchTab">
+        <form id="searchForm" class="row g-2 mb-3">
+          <div class="col-12 col-md-6">
+            <label for="keyword" class="visually-hidden">遊戲名稱</label>
+            <input id="keyword" type="search" class="form-control" placeholder="輸入英文遊戲名稱，例如 Zelda" maxlength="80">
+          </div>
+          <div class="col-12 col-md-3">
+            <label for="platform" class="visually-hidden">平台</label>
+            <select id="platform" class="form-select">
+              <option value="">所有平台</option>
+              <option value="1">PC</option>
+              <option value="2">PlayStation</option>
+              <option value="3">Xbox</option>
+              <option value="7">Nintendo</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2 d-grid">
+            <button id="searchBtn" type="submit" class="btn btn-primary">搜尋</button>
+          </div>
+        </form>
+        <p class="text-secondary small">遊戲資料來自 RAWG，以英文為主，請用英文名稱搜尋。</p>
+        <div id="searchStatus" aria-live="polite"></div>
+        <div id="searchResults" class="row g-3"></div>
+        <div id="moreStatus" class="mt-3" aria-live="polite"></div>
+        <div class="text-center mt-3">
+          <button id="moreBtn" type="button" class="btn btn-outline-primary" hidden>載入更多</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container py-4 text-secondary small">
+    遊戲資料與圖片來源：<a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a>。遊戲清單只存在這台裝置的這個瀏覽器。
+  </footer>
+
+  <!-- 遊戲卡片的樣板：ui.js 會複製它，再填入每一款遊戲的資料 -->
+  <template id="gameTemplate">
+    <div class="col-12 col-lg-6">
+      <article class="card game-card h-100">
+        <div class="card-body d-flex gap-3">
+          <div class="cover"></div>
+          <div class="flex-grow-1 game-info">
+            <h2 class="game-title"></h2>
+            <p class="game-genres text-secondary mb-2"></p>
+            <p class="mb-1"><span class="badge game-status"></span> <span class="game-progress small"></span></p>
+            <div class="progress mb-2" role="progressbar" aria-label="遊玩進度" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar"></div>
+            </div>
+            <p class="game-rating mb-1"></p>
+            <p class="game-note mb-2"></p>
+            <button type="button" class="btn btn-sm btn-outline-primary" data-action="edit">更新進度</button>
+            <button type="button" class="btn btn-sm btn-link text-danger" data-action="delete">刪除</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </template>
+
+  <!-- 搜尋結果的樣板 -->
+  <template id="resultTemplate">
+    <div class="col-12 col-md-6 col-lg-4">
+      <article class="card game-card h-100">
+        <div class="card-body d-flex gap-3">
+          <div class="cover"></div>
+          <div class="flex-grow-1 game-info">
+            <h2 class="game-title"></h2>
+            <p class="game-genres text-secondary mb-1"></p>
+            <p class="game-meta small text-secondary mb-2"></p>
+            <button type="button" class="btn btn-sm btn-primary" data-action="add">加入遊戲櫃</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </template>
+
+  <!-- 更新進度的彈窗：Bootstrap Modal -->
+  <div id="editModal" class="modal fade" tabindex="-1" aria-labelledby="editTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form id="editForm" class="modal-content" novalidate>
+        <div class="modal-header">
+          <h2 id="editTitle" class="modal-title fs-5"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body row g-3">
+          <div class="col-12">
+            <label for="editStatus" class="form-label">遊玩狀態</label>
+            <select id="editStatus" class="form-select">
+              <option value="want">想玩</option>
+              <option value="playing">遊玩中</option>
+              <option value="done">玩完</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="editProgress" class="form-label">完成度（0 到 100%）</label>
+            <input id="editProgress" type="number" class="form-control" min="0" max="100" step="1">
+          </div>
+          <div class="col-12">
+            <label for="editRating" class="form-label">評分</label>
+            <select id="editRating" class="form-select">
+              <option value="0">還沒評分</option>
+              <option value="1">1 顆星</option>
+              <option value="2">2 顆星</option>
+              <option value="3">3 顆星</option>
+              <option value="4">4 顆星</option>
+              <option value="5">5 顆星</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="editNote" class="form-label">心得</label>
+            <textarea id="editNote" class="form-control" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="col-12"><div id="editError" role="alert"></div></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="submit" class="btn btn-primary">儲存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 刪除前的確認彈窗 -->
+  <div id="deleteModal" class="modal fade" tabindex="-1" aria-labelledby="deleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="deleteTitle" class="modal-title fs-5">要刪除這款遊戲嗎？</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">《<span id="deleteName"></span>》的進度、評分和心得會一起刪除，刪除後無法復原。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+          <button id="confirmDeleteBtn" type="button" class="btn btn-danger">刪除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 操作完成的小提示：Bootstrap Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast" role="status" aria-live="polite" data-bs-delay="2500">
+      <div id="toastText" class="toast-body"></div>
+    </div>
+  </div>
+
+  <!-- 順序很重要：被呼叫的檔案放前面，main.js 一定最後 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

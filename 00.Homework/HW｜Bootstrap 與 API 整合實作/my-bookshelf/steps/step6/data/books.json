@@ -1,0 +1,38 @@
+[
+  {
+    "id": "/works/OL82563W",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J. K. Rowling",
+    "coverId": 15155833,
+    "year": 1997,
+    "totalPages": 302,
+    "status": "reading",
+    "currentPage": 120,
+    "rating": 0,
+    "note": ""
+  },
+  {
+    "id": "/works/OL17267881W",
+    "title": "三体",
+    "author": "刘慈欣",
+    "coverId": 9157544,
+    "year": 2008,
+    "totalPages": 416,
+    "status": "want",
+    "currentPage": 0,
+    "rating": 0,
+    "note": ""
+  },
+  {
+    "id": "/works/OL10263W",
+    "title": "Le petit prince",
+    "author": "Antoine de Saint-Exupéry",
+    "coverId": 10708272,
+    "year": 1943,
+    "totalPages": 96,
+    "status": "done",
+    "currentPage": 96,
+    "rating": 4,
+    "note": "（範例心得）按「更新進度」可以改成你自己的心得。"
+  }
+]

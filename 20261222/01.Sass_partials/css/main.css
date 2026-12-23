@@ -1,0 +1,21 @@
+@charset "UTF-8";
+/*
+  Partials 概念指拆分 SCSS 檔案，再組合成變數、函式、混合 mixins、版型，一種組織管理樣式的方式
+  1. partials 以 _ 開頭命名，例如 _variables.scss
+  2. main.scss（index.scss） 為主要的入口檔案，透過 @import 將其他 partials 匯入，匯入時可以省略 _ 與 .scss
+  3. partials 的順序很重要，通常變數、函式、混合 mixins 會放在最前面，優先載入
+*/
+/* 入口 ---------------------------------------- */
+/* 函式 --------------------------------------------------------*/
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+.box {
+  color: #3498db;
+}

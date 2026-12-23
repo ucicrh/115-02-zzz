@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="./css/bootstrap.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="bg-primary text-white">Hello, World!</h1>
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <img src="https://picsum.photos/300/200/?random=10" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
+                            the card's content.</p>
+                        <a href="#" class="btn btn-primary">Go somewhere</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col"></div>
+            <div class="col"></div>
+        </div>
+
+        <!-- ===== 咖啡色系主題色卡 Coffee Theme Color Palette ===== -->
+        <style>
+            .coffee-theme{margin-top:3rem;padding:2rem;background:#FAF0E6;border-radius:12px}
+            .coffee-theme h2{color:#3C2415;font-weight:700;margin-bottom:.5rem}
+            .coffee-theme .subtitle{color:#A0785A;margin-bottom:2rem;font-size:.95rem}
+            .ct{color:#6F4E37;font-size:1.1rem;font-weight:600;margin:1.5rem 0 .75rem;border-left:4px solid #6F4E37;padding-left:.75rem}
+            .cr{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:1rem}
+            .cc{width:130px;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(60,36,21,.12);background:#fff;transition:transform .2s}
+            .cc:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(60,36,21,.2)}
+            .cs{height:72px;width:100%}
+            .ci{padding:8px 10px}
+            .ci .n{font-size:.75rem;font-weight:600;color:#3C2415;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+            .ci .h{font-size:.7rem;color:#A0785A;font-family:monospace}
+            .gc{flex:1;min-width:200px;height:80px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#FAF0E6;font-weight:600;font-size:.85rem;box-shadow:0 2px 8px rgba(60,36,21,.15)}
+            .sd{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:1rem}
+            .sb{width:140px;height:80px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#6F4E37}
+        </style>
+
+        <div class="coffee-theme">
+            <h2>☕ 咖啡色系主題色卡</h2>
+            <p class="subtitle">Coffee Theme Color Palette — 定義於 _variables.scss</p>
+            <!-- 主色彩 -->
+            <div class="ct">主色彩 Primary Colors</div>
+            <div class="cr">
+                <div class="cc"><div class="cs" style="background:#6F4E37"></div><div class="ci"><div class="n">$coffee-primary</div><div class="h">#6F4E37 咖啡棕</div></div></div>
+                <div class="cc"><div class="cs" style="background:#A0785A"></div><div class="ci"><div class="n">$coffee-secondary</div><div class="h">#A0785A 拿鐵奶咖</div></div></div>
+                <div class="cc"><div class="cs" style="background:#C49A6C"></div><div class="ci"><div class="n">$coffee-warning</div><div class="h">#C49A6C 焦糖色</div></div></div>
+                <div class="cc"><div class="cs" style="background:#8B4513"></div><div class="ci"><div class="n">$coffee-danger</div><div class="h">#8B4513 深烘焙棕</div></div></div>
+                <div class="cc"><div class="cs" style="background:#3C2415"></div><div class="ci"><div class="n">$coffee-dark</div><div class="h">#3C2415 濃縮深棕</div></div></div>
+                <div class="cc"><div class="cs" style="background:#F5E6D3;border:2px dashed #A0785A"></div><div class="ci"><div class="n">$coffee-light</div><div class="h">#F5E6D3 牛奶泡芙</div></div></div>
+            </div>
+            <!-- 深淺變體 -->
+            <div class="ct">色彩變體 Color Variants</div>
+            <div class="cr">
+                <div class="cc"><div class="cs" style="background:#8B6E5A"></div><div class="ci"><div class="n">$coffee-primary-light</div><div class="h">#8B6E5A</div></div></div>
+                <div class="cc"><div class="cs" style="background:#4E3629"></div><div class="ci"><div class="n">$coffee-primary-dark</div><div class="h">#4E3629</div></div></div>
+                <div class="cc"><div class="cs" style="background:#C4A882"></div><div class="ci"><div class="n">$coffee-secondary-light</div><div class="h">#C4A882</div></div></div>
+                <div class="cc"><div class="cs" style="background:#7A5A3E"></div><div class="ci"><div class="n">$coffee-secondary-dark</div><div class="h">#7A5A3E</div></div></div>
+            </div>
+            <!-- 背景與表面色 -->
+            <div class="ct">背景與表面 Backgrounds &amp; Surfaces</div>
+            <div class="cr">
+                <div class="cc"><div class="cs" style="background:#FAF0E6;border:2px dashed #A0785A"></div><div class="ci"><div class="n">$coffee-bg</div><div class="h">#FAF0E6 亚麻色</div></div></div>
+                <div class="cc"><div class="cs" style="background:#F5E6D3;border:2px dashed #A0785A"></div><div class="ci"><div class="n">$coffee-surface</div><div class="h">#F5E6D3 表面色</div></div></div>
+                <div class="cc"><div class="cs" style="background:#EDD9C4;border:2px dashed #A0785A"></div><div class="ci"><div class="n">$coffee-surface-hover</div><div class="h">#EDD9C4 懸停</div></div></div>
+                <div class="cc"><div class="cs" style="background:#D2B48C"></div><div class="ci"><div class="n">$coffee-border</div><div class="h">#D2B48C 茶色邊框</div></div></div>
+            </div>
+            <!-- 文字色 -->
+            <div class="ct">文字色 Text Colors</div>
+            <div class="cr">
+                <div class="cc"><div class="cs" style="background:#3C2415"></div><div class="ci"><div class="n">$coffee-text-primary</div><div class="h">#3C2415 主要文字</div></div></div>
+                <div class="cc"><div class="cs" style="background:#6F4E37"></div><div class="ci"><div class="n">$coffee-text-secondary</div><div class="h">#6F4E37 次要文字</div></div></div>
+                <div class="cc"><div class="cs" style="background:#A0785A"></div><div class="ci"><div class="n">$coffee-text-muted</div><div class="h">#A0785A 輔助文字</div></div></div>
+                <div class="cc"><div class="cs" style="background:#C4A882"></div><div class="ci"><div class="n">$coffee-text-disabled</div><div class="h">#C4A882 禁用文字</div></div></div>
+                <div class="cc"><div class="cs" style="background:#FAF0E6;border:2px dashed #A0785A"></div><div class="ci"><div class="n">$coffee-text-inverse</div><div class="h">#FAF0E6 反白文字</div></div></div>
+            </div>
+            <!-- 狀態色 -->
+            <div class="ct">狀態色 Status Colors</div>
+            <div class="cr">
+                <div class="cc"><div class="cs" style="background:#7B8B3A"></div><div class="ci"><div class="n">$coffee-success</div><div class="h">#7B8B3A 抹茶綠</div></div></div>
+                <div class="cc"><div class="cs" style="background:#5B8FA8"></div><div class="ci"><div class="n">$coffee-info</div><div class="h">#5B8FA8 奶茶藍</div></div></div>
+                <div class="cc"><div class="cs" style="background:#A0522D"></div><div class="ci"><div class="n">$coffee-error</div><div class="h">#A0522D 肉桂紅</div></div></div>
+            </div>
+            <!-- 漸層 -->
+            <div class="ct">漸層 Gradients</div>
+            <div class="cr">
+                <div class="gc" style="background:linear-gradient(135deg,#6F4E37,#3C2415)">$coffee-gradient-primary</div>
+                <div class="gc" style="background:linear-gradient(135deg,#C49A6C,#6F4E37)">$coffee-gradient-warm</div>
+                <div class="gc" style="background:linear-gradient(180deg,#FAF0E6,#F5E6D3);color:#6F4E37">$coffee-gradient-light</div>
+            </div>
+            <!-- 陰影 -->
+            <div class="ct">陰影 Shadows</div>
+            <div class="sd">
+                <div class="sb" style="box-shadow:0 2px 8px rgba(60,36,21,.15)">$coffee-shadow</div>
+                <div class="sb" style="box-shadow:0 8px 24px rgba(60,36,21,.2)">$coffee-shadow-lg</div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

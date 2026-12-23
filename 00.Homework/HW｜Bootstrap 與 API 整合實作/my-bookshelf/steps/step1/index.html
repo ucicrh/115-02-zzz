@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的書架｜找書與閱讀進度</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- 書架：每一本書是一個書背，由 ui.js 的 renderShelf() 產生 -->
+  <header class="shelf-area">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 pt-4">
+        <div>
+          <h1 class="mb-1">我的書架</h1>
+          <p id="summary" class="mb-0">把想讀的書放上來，記下讀到第幾頁。</p>
+        </div>
+        <button id="goSearchBtn" type="button" class="btn btn-primary">找書來加入</button>
+      </div>
+      <div id="shelf" class="shelf"></div>
+      <p class="shelf-hint">書越厚，書背越寬；黃色書籤越長，代表讀得越多。點書背可以更新進度。</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+
+    <!-- 兩個分頁：Bootstrap Tabs -->
+    <ul class="nav nav-tabs mb-4" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button id="listTab" class="nav-link active" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#listPane" aria-controls="listPane" aria-selected="true">我的書單</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button id="searchTab" class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#searchPane" aria-controls="searchPane" aria-selected="false">找書</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- 分頁一：我的書單 -->
+      <section id="listPane" class="tab-pane fade show active" role="tabpanel" aria-labelledby="listTab">
+        <div id="listStatus" aria-live="polite"></div>
+        <div id="bookList" class="row g-3"></div>
+      </section>
+
+      <!-- 分頁二：找書 -->
+      <section id="searchPane" class="tab-pane fade" role="tabpanel" aria-labelledby="searchTab">
+        <form id="searchForm" class="row g-2 mb-3">
+          <div class="col-4 col-md-2">
+            <label for="searchType" class="visually-hidden">搜尋方式</label>
+            <select id="searchType" class="form-select">
+              <option value="title">書名</option>
+              <option value="author">作者</option>
+            </select>
+          </div>
+          <div class="col-8 col-md-6">
+            <label for="keyword" class="visually-hidden">關鍵字</label>
+            <input id="keyword" type="search" class="form-control" placeholder="例如 Harry Potter" maxlength="80">
+          </div>
+          <div class="col-12 col-md-2 d-grid">
+            <button id="searchBtn" type="submit" class="btn btn-primary">搜尋</button>
+          </div>
+        </form>
+        <p class="text-secondary small">書籍資料來自 Open Library，英文書最齊全。中文書找不到時，可以改用簡體字或英文書名。</p>
+        <div id="searchStatus" aria-live="polite"></div>
+        <div id="searchResults" class="row g-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container py-4 text-secondary small">
+    書籍資料與封面：<a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>。書單只存在這台裝置的這個瀏覽器。
+  </footer>
+
+  <!-- 順序很重要：被呼叫的檔案放前面，main.js 一定最後 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

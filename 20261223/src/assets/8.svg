@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_圖層_1" data-name="圖層_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 349.45 660">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #e60012;
+        stroke: #231815;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <rect id="tt" class="st0" x="24.72" width="300" height="20" rx="6.88" ry="6.88"/>
+  <rect id="tl" class="st0" x="-140" y="162.06" width="300" height="20" rx="6.88" ry="6.88" transform="translate(-162.06 182.06) rotate(-90)"/>
+  <rect id="tb" class="st0" x="24.72" y="321.03" width="300" height="20" rx="6.88" ry="6.88"/>
+  <rect id="tr" class="st0" x="189.45" y="160" width="300" height="20" rx="6.88" ry="6.88" transform="translate(169.45 509.45) rotate(-90)"/>
+  <rect id="bb" class="st0" x="24.72" y="640" width="300" height="20" rx="6.88" ry="6.88"/>
+  <rect id="br" class="st0" x="189.45" y="480" width="300" height="20" rx="6.88" ry="6.88" transform="translate(-150.55 829.45) rotate(-90)"/>
+  <rect id="bl" class="st0" x="-140" y="480" width="300" height="20" rx="6.88" ry="6.88" transform="translate(-480 500) rotate(-90)"/>
+  <circle class="st0" cx="174.72" cy="172.06" r="20"/>
+  <circle class="st0" cx="174.72" cy="490" r="20"/>
+</svg>

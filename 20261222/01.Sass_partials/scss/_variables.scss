@@ -1,0 +1,66 @@
+// Variables
+
+// 主題色彩變數
+$primary-color: #3498db; // 主要藍色
+$secondary-color: #2ecc71; // 次要綠色
+$warning-color: #f39c12; // 警告橘色
+$danger-color: #e74c3c; // 危險紅色
+$dark-color: #2c3e50; // 深色
+$light-color: #ecf0f1; // 淺色
+
+// ============================================
+// 咖啡色系主題變數 (Coffee Theme)
+// ============================================
+
+// 咖啡色系 - 主色彩
+$coffee-primary: #6F4E37; // 咖啡棕（主色）
+$coffee-secondary: #A0785A; // 拿鐵奶咖（次要色）
+$coffee-warning: #C49A6C; // 焦糖色（警告色）
+$coffee-danger: #8B4513; // 深烘焙棕（危險色）
+$coffee-dark: #3C2415; // 濃縮咖啡深棕（深色）
+$coffee-light: #F5E6D3; // 牛奶泡芙淺色（淺色）
+
+// 咖啡色系 - 色彩變體（深淺階層）
+$coffee-primary-light: #8B6E5A; // 主色-淺
+$coffee-primary-dark: #4E3629; // 主色-深
+$coffee-secondary-light: #C4A882; // 次要色-淺
+$coffee-secondary-dark: #7A5A3E; // 次要色-深
+
+// 咖啡色系 - 背景與表面色
+$coffee-bg: #FAF0E6; // 亚麻色背景（最淺底色）
+$coffee-surface: #F5E6D3; // 表面色（卡片、面板背景）
+$coffee-surface-hover: #EDD9C4; // 表面色-滑鼠懸停
+$coffee-border: #D2B48C; // 邊框色（茶色）
+
+// 咖啡色系 - 文字色
+$coffee-text-primary: #3C2415; // 主要文字（深棕近黑）
+$coffee-text-secondary: #6F4E37; // 次要文字（咖啡棕）
+$coffee-text-muted: #A0785A; // 輔助文字（拿鐵色）
+$coffee-text-disabled: #C4A882; // 禁用文字（淺焦糖）
+$coffee-text-inverse: #FAF0E6; // 反白文字（用在深色背景上）
+
+// 咖啡色系 - 狀態色
+$coffee-success: #7B8B3A; // 抹茶綠（成功狀態，與咖啡色系調和）
+$coffee-info: #5B8FA8; // 奶茶藍（資訊狀態）
+$coffee-error: #A0522D; // 肉桂紅（錯誤狀態）
+
+// 咖啡色系 - 漸層
+$coffee-gradient-primary: linear-gradient(135deg, #6F4E37 0%, #3C2415 100%); // 主色漸層
+$coffee-gradient-warm: linear-gradient(135deg, #C49A6C 0%, #6F4E37 100%); // 暖色漸層
+$coffee-gradient-light: linear-gradient(180deg, #FAF0E6 0%, #F5E6D3 100%); // 淺色漸層
+
+// 咖啡色系 - 陰影
+$coffee-shadow: 0 2px 8px rgba(60, 36, 21, 0.15); // 咖啡色調陰影
+$coffee-shadow-lg: 0 8px 24px rgba(60, 36, 21, 0.2); // 咖啡色調陰影-大
+
+// ============================================
+// 間距變數
+// ============================================
+$spacing-small: 0.5rem;
+$spacing-medium: 1rem;
+$spacing-large: 2rem;
+
+// ============================================
+// 邊框圓角變數
+// ============================================
+$border-radius: 4px;

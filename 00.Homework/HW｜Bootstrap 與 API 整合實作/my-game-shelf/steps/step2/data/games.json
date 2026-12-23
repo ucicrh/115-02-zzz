@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sample-1",
+    "title": "Stardew Valley",
+    "genres": ["RPG", "Simulation"],
+    "platforms": ["PC", "Nintendo Switch"],
+    "image": null,
+    "released": "2016-02-26",
+    "playtime": 0,
+    "metacritic": null,
+    "status": "playing",
+    "progress": 45,
+    "rating": 0,
+    "note": ""
+  },
+  {
+    "id": "sample-2",
+    "title": "Hades",
+    "genres": ["Action", "RPG"],
+    "platforms": ["PC", "Nintendo Switch"],
+    "image": null,
+    "released": "2020-09-17",
+    "playtime": 0,
+    "metacritic": null,
+    "status": "want",
+    "progress": 0,
+    "rating": 0,
+    "note": ""
+  },
+  {
+    "id": "sample-3",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "genres": ["Action", "Adventure"],
+    "platforms": ["Nintendo Switch"],
+    "image": null,
+    "released": "2017-03-03",
+    "playtime": 0,
+    "metacritic": null,
+    "status": "done",
+    "progress": 100,
+    "rating": 5,
+    "note": "（範例心得）按「更新進度」可以改成你自己的心得。"
+  }
+]
