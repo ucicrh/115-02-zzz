@@ -1,0 +1,53 @@
+/* 前端教室的品牌色 */
+:root { /* :root 代表整份網頁，變數到處都能用 */
+  --brand: #5b4bdb; /* 主色 */
+  --brand-dark: #4636b8; /* 深主色 */
+  --brand-subtle: #ebe8fc; /* 淡主色 */
+}
+
+body { /* 整個頁面 */
+  font-family: system-ui, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; /* 字型清單，用第一個找得到的 */
+}
+
+.text-brand { /* 品牌色文字 */
+  color: var(--brand); /* var() 取出變數 */
+}
+
+.btn-brand { /* 品牌色按鈕（目前 HTML 沒用到） */
+  --bs-btn-color: #fff; /* 平常的文字色 */
+  --bs-btn-bg: var(--brand); /* 平常的背景色 */
+  --bs-btn-hover-color: #fff; /* 滑過時的文字色 */
+  --bs-btn-hover-bg: var(--brand-dark); /* 滑過時的背景色 */
+  --bs-btn-active-color: #fff; /* 按下時的文字色 */
+  --bs-btn-active-bg: var(--brand-dark); /* 按下時的背景色 */
+}
+
+/* 滿版區塊，裡面放背景圖 */
+.band { /* 滿版色塊 */
+  display: flex; /* 彈性排版 */
+  align-items: center; /* 內容垂直置中 */
+  min-height: 60vh; /* 高度至少是視窗的 60% */
+  color: #fff; /* 文字白色 */
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); /* 文字陰影，在圖片上比較好讀 */
+  background-color: #2b2466; /* 沒有背景圖時顯示的底色 */
+}
+
+.band .btn { /* 色塊裡的按鈕 */
+  text-shadow: none; /* 按鈕文字不要陰影 */
+}
+
+.band-lg { /* 加高版，給主視覺用 */
+  min-height: 90vh; /* 高度至少是視窗的 90% */
+}
+
+/* 主視覺的分層山景 */
+.layers img {
+  position: absolute; /* 所有圖層疊在同一個位置 */
+  inset: 0; /* 鋪滿容器 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 維持比例填滿，超出的部分裁掉 */
+  object-position: center bottom; /* 對齊底部，山和樹才不會被裁掉 */
+  transform: scale(1.1); /* 放大一點，移動時邊緣才不會露出空白 */
+  transition: transform 0.3s ease-out; /* 讓移動滑順 */
+}

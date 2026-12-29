@@ -1,0 +1,48 @@
+/* 前端教室的品牌色 */
+:root { /* :root 代表整份網頁，在這裡定義的變數到處都能用 */
+	--brand: #5b4bdb; /* 主色（紫） */
+	--brand-dark: #4636b8; /* 深一點的主色，給按鈕滑過與按下時用 */
+	--brand-subtle: #ebe8fc; /* 很淡的主色，給區塊背景用 */
+}
+
+body { /* 整個頁面的內容 */
+	font-family: system-ui, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', sans-serif; /* 字型清單：由前往後找，用第一個有的字型 */
+}
+
+.text-brand { /* 自訂類別：品牌色文字（用在三個圖示上） */
+	color: var(--brand); /* var() 取出上面定義的變數 */
+}
+
+.btn-brand { /* 自訂的品牌色按鈕（目前 HTML 還沒用到），做法是覆蓋 Bootstrap 的按鈕變數 */
+	--bs-btn-color: #fff; /* 平常的文字顏色 */
+	--bs-btn-bg: var(--brand); /* 平常的背景顏色 */
+	--bs-btn-hover-color: #fff; /* 滑鼠移上去的文字顏色 */
+	--bs-btn-hover-bg: var(--brand-dark); /* 滑鼠移上去的背景顏色 */
+	--bs-btn-active-color: #fff; /* 按下時的文字顏色 */
+	--bs-btn-active-bg: var(--brand-dark); /* 按下時的背景顏色 */
+}
+
+.hero { /* 最上方的主視覺區塊 */
+	position: relative; /* 當作定位基準，讓粒子容器對齊這個區塊 */
+	display: flex; /* 使用彈性排版 */
+	align-items: center; /* 內容垂直置中 */
+	min-height: 80vh; /* 高度至少是視窗高度的 80% */
+	color: #fff; /* 文字白色 */
+	background: linear-gradient(160deg, #1b1547, #3a2c9c); /* 160 度方向的深藍紫漸層背景 */
+}
+
+.features { /* 下方的課程特色區塊 */
+	min-height: 90vh; /* 高度至少是視窗高度的 90% */
+	background-color: var(--brand-subtle); /* 淡紫色背景 */
+}
+
+/* 粒子效果 */
+.heroParticles { /* 粒子的容器 */
+	position: absolute; /* 絕對定位：不佔版面空間，位置以 .hero 為基準 */
+	inset: 0; /* 上右下左都貼齊 0，也就是鋪滿 .hero（等於 top、right、bottom、left 全設 0） */
+}
+
+.hero-content { /* 標題、說明與按鈕 */
+	position: relative; /* 要有定位，z-index 才會生效 */
+	z-index: 1; /* 疊在粒子上層 */
+}

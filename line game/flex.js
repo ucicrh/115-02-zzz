@@ -84,6 +84,8 @@ export const statusCard = (d) => ({
         bar('修為', d.exp, d.need, COLORS.exp),
         bar('心境', d.mind, 100, COLORS.mind),
         { type: 'separator', color: '#3A372F' },
+        row('職業', d.cls),
+        row('屬性', d.attrs),
         row('攻 / 防', `${fmt(d.atk)} / ${fmt(d.def)}`),
         row('年齡', `${d.age} / ${d.lifespan} 歲`),
         row('氣運', `${d.luck} / 10`),

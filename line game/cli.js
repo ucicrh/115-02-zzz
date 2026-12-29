@@ -4,7 +4,6 @@ import './env.js'
 import readline from 'node:readline'
 import { ping } from './llm.js'
 import { play } from './play.js'
-import { saveNow } from './store.js'
 
 const USER_ID = process.env.CLI_USER || 'cli-local'
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
@@ -45,6 +44,5 @@ for (;;) {
   prompt()
 }
 
-saveNow()
 rl.close()
 process.exit(0)

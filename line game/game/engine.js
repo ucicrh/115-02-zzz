@@ -27,6 +27,18 @@ import {
   realmName,
   stageIndex,
 } from './data.js'
+import {
+  CLASSES,
+  attrText,
+  signed,
+  DUNGEON,
+  DUNGEON_MONTHS,
+  ENTRY_MIN_HP,
+  FAIL_DAMAGE,
+  TREASURE_NEED,
+  rollCheck,
+  successRate,
+} from './dungeon.js'
 
 // ---------- 小工具 ----------
 const rand = (min, max) => min + Math.random() * (max - min)
@@ -93,7 +105,7 @@ export const statusLine = (p) => {
 const canBreakthrough = (p) => stageIndex(p.level) === STAGES.length - 1 && p.exp >= stats(p).need
 
 const mainButtons = (p) => {
-  const list = [button('🧘 修煉', '修煉'), button('🏯 閉關', '閉關'), button('⚔️ 探索', '探索')]
+  const list = [button('🧘 修煉', '修煉'), button('🏯 閉關', '閉關'), button('⚔️ 探索', '探索'), button('🕯️ 秘境', '秘境')]
   if (canBreakthrough(p)) list.push(button(p.level === MAX_LEVEL ? '⚡ 渡天劫' : '⚡ 突破', '突破'))
   list.push(button('👤 狀態', '狀態'), button('🎒 背包', '背包'), button('🗺️ 地圖', '地圖'))
   if (LOCATIONS[p.location].shop) list.push(button('🏪 商店', '商店'))
@@ -111,6 +123,7 @@ const combatButtons = (p) => {
 const buttonsFor = (p) => {
   if (p.phase === 'dead' || p.phase === 'ascended') return [button('🔄 重新開始', '重新開始')]
   if (p.combat) return combatButtons(p)
+  if (p.dungeon) return dungeonButtons(p)
   return mainButtons(p)
 }
 
@@ -689,6 +702,185 @@ const combatAction = (p, text) => {
   return result(p, { title: `激戰・${c.name}`, facts, notes, narrate: 'scene' })
 }
 
+// ---------- 秘境（跑團模式） ----------
+// p.dungeon = { scene, wins, rested }；舊存檔沒有這個欄位，視為不在秘境中
+const ATTR_ICONS = { 根骨: '💪', 身法: '💨', 悟性: '📖', 神識: '👁️', 道心: '🪷', 機緣: '🍀' }
+
+const dungeonButtons = (p) => {
+  const list = DUNGEON.scenes[p.dungeon.scene].choices.map((c) =>
+    button(`${ATTR_ICONS[c.attr]} ${c.text}（${c.attr} ${pct(successRate(p, c))}）`, c.text),
+  )
+  if (!p.dungeon.rested) list.push(button('🫧 調息', '調息'))
+  if (p.items.回春丹) list.push(button(`💊 回春丹×${p.items.回春丹}`, '使用 回春丹'))
+  list.push(button('🚪 退出秘境', '退出秘境'), button('👤 狀態', '狀態'))
+  return list
+}
+
+// p.chestRealm = 最後一次開玉匣時的大境界
+const chestOpened = (p) => p.chestRealm === realmIndex(p.level)
+
+const sceneNote = (p) => {
+  const scene = DUNGEON.scenes[p.dungeon.scene]
+  return `📍 第 ${p.dungeon.scene + 1}/${DUNGEON.scenes.length} 幕「${scene.title}」：${scene.desc}`
+}
+
+const sceneText = (p) => `${DUNGEON.name}：${DUNGEON.intro}主角是一名${p.cls || '散修'}。`
+
+// 第一次進秘境先選職業，選定後到轉世前都不能改
+const chooseClassPrompt = (p) =>
+  result(p, {
+    title: '擇道',
+    facts: [
+      '踏入秘境之前，先想清楚你走的是哪一條道。選定之後，此生不可更改。',
+      '',
+      ...Object.entries(CLASSES).map(([name, c]) => {
+        const bonus = Object.entries(c.bonus).map(([attr, n]) => `${attr} ${signed(n)}`)
+        return `${c.icon} ${name}：${c.desc}（${bonus.join('、')}）`
+      }),
+    ],
+    buttons: [
+      ...Object.entries(CLASSES).map(([name, c]) => button(`${c.icon} ${name}`, name)),
+      button('取消', '狀態'),
+    ],
+  })
+
+const chooseClass = (p, name) => {
+  if (p.cls) return result(p, { title: '擇道', facts: [`你已是${p.cls}，道途既定，不可更改。`] })
+  p.cls = name
+  return result(p, {
+    title: '擇道',
+    facts: [`你選擇了${name}之道。${CLASSES[name].desc}。`],
+    notes: [`📊 屬性：${attrText(p)}`, '再按一次「秘境」即可出發。'],
+  })
+}
+
+const enterDungeon = (p) => {
+  if (!p.cls) return chooseClassPrompt(p)
+  const cost = seclusionCost(p.level)
+  const s = stats(p)
+  if (p.stones < cost) {
+    return result(p, {
+      title: DUNGEON.name,
+      facts: [`開啟洞府禁制需要 ${fmt(cost)} 枚靈石，你只有 ${fmt(p.stones)} 枚。`],
+      notes: [statusLine(p)],
+    })
+  }
+  if (p.hp < s.maxHp * ENTRY_MIN_HP) {
+    return result(p, {
+      title: DUNGEON.name,
+      facts: ['你傷勢太重，此時闖秘境無異於送死。先修煉或服藥療傷吧。'],
+      notes: [statusLine(p)],
+    })
+  }
+  const facts = [DUNGEON.intro]
+  const notes = [`💎 開啟禁制耗費靈石 ${fmt(cost)}`]
+  p.stones -= cost
+  if (passTime(p, DUNGEON_MONTHS, facts, notes)) return deathResult(p, facts)
+  p.dungeon = { scene: 0, wins: 0, rested: false }
+  if (chestOpened(p)) notes.push('🔒 本境界已開過玉匣，這趟只有沿途的修為和靈石。')
+  notes.push(sceneNote(p), '按按鈕選擇行動，百分比是成功率。', statusLine(p))
+  return result(p, { title: DUNGEON.name, facts, notes, narrate: 'scene', scene: sceneText(p) })
+}
+
+// 秘境結束：走完全程而且成功夠多次，才打得開玉匣
+const finishDungeon = (p, facts, notes) => {
+  const { wins } = p.dungeon
+  p.dungeon = null
+  if (chestOpened(p)) {
+    facts.push(`玉匣空空如也，${REALMS[realmIndex(p.level)]}期的機緣你已取走了。`)
+  } else if (wins >= TREASURE_NEED) {
+    p.chestRealm = realmIndex(p.level)
+    const missing = Object.keys(TECHNIQUES).filter((name) => !p.techniques.includes(name))
+    if (missing.length) {
+      const tech = pick(missing)
+      p.techniques.push(tech)
+      facts.push(`玉匣開啟，其中靜靜躺著功法《${tech}》。`)
+      notes.push(`📜 習得功法《${tech}》：${TECHNIQUES[tech].desc}`)
+    } else {
+      addItem(p, '破境丹')
+      facts.push('玉匣開啟，一顆破境丹滾落掌心。')
+      notes.push('🎁 獲得 破境丹×1')
+    }
+  } else {
+    facts.push('玉匣上的禁制認定你機緣未到，任你如何施為都打不開。')
+  }
+  facts.push(DUNGEON.outro)
+  notes.push(`🏁 通關！檢定成功 ${wins}/${DUNGEON.scenes.length} 次`)
+}
+
+const resolveChoice = (p, choice) => {
+  const s = stats(p)
+  const roll = rollCheck(p, choice)
+  const facts = [roll.success ? choice.ok : choice.fail]
+  const verdict = roll.critical ? '大成功！' : roll.fumble ? '大失敗！' : roll.success ? '成功' : '失敗'
+  const notes = [`🎲 ${choice.attr}檢定 ${roll.die}${signed(roll.mod)} 對 ${roll.dc}：${verdict}`]
+
+  if (roll.success) {
+    const times = roll.critical ? 2 : 1
+    const exp = Math.round(s.need * 0.08) * times
+    const stones = Math.round(seclusionCost(p.level) * 0.25) * times
+    p.dungeon.wins += 1
+    p.exp += exp
+    p.stones += stones
+    notes.push(`✨ 修為 +${fmt(exp)}　💎 靈石 +${fmt(stones)}`)
+    levelUp(p, facts, notes)
+  } else {
+    const loss = Math.round(s.maxHp * FAIL_DAMAGE * (roll.fumble ? 2 : 1))
+    notes.push(`🩸 生命 -${fmt(loss)}`)
+    p.hp -= loss
+    // 秘境不會致死：撐不住就被禁制送出洞府
+    if (p.hp <= 0) {
+      p.hp = 1
+      p.dungeon = null
+      facts.push('你傷重不支，懷中護身符燃起，將你送出了洞府。')
+      notes.push(statusLine(p))
+      return result(p, { title: '重傷脫出', facts, notes, narrate: 'scene', scene: sceneText(p) })
+    }
+  }
+
+  p.dungeon.scene += 1
+  if (p.dungeon.scene >= DUNGEON.scenes.length) finishDungeon(p, facts, notes)
+  else notes.push(sceneNote(p))
+  notes.push(statusLine(p))
+  return result(p, {
+    title: p.dungeon ? DUNGEON.name : '秘境通關',
+    facts,
+    notes,
+    narrate: 'scene',
+    scene: sceneText(p),
+  })
+}
+
+const dungeonAction = (p, text) => {
+  const choice = DUNGEON.scenes[p.dungeon.scene].choices.find((c) => c.text === text)
+  if (choice) return resolveChoice(p, choice)
+
+  if (text === '調息') {
+    if (p.dungeon.rested) return result(p, { title: DUNGEON.name, facts: ['這趟秘境已經調息過了。'] })
+    const heal = Math.min(stats(p).maxHp - p.hp, Math.round(stats(p).maxHp * 0.3))
+    p.hp += heal
+    p.dungeon.rested = true
+    return result(p, {
+      title: '調息',
+      facts: ['你尋了個角落盤膝調息，氣血漸復。'],
+      notes: [`❤️ 生命 +${fmt(heal)}`, sceneNote(p), statusLine(p)],
+    })
+  }
+  if (text === '退出秘境') {
+    p.dungeon = null
+    return result(p, {
+      title: '退出秘境',
+      facts: ['你見好就收，沿原路退出了洞府。沿途所得仍在，深處的玉匣只能留給有緣人了。'],
+      notes: [statusLine(p)],
+    })
+  }
+  return result(p, {
+    title: DUNGEON.name,
+    facts: ['你身在秘境之中，請用下方按鈕選擇行動，或「退出秘境」。'],
+    notes: [sceneNote(p)],
+  })
+}
+
 // ---------- 物品 ----------
 const useItem = (p, name) => {
   const item = ITEMS[name]
@@ -746,7 +938,7 @@ const bag = (p) => {
     ],
     buttons: [
       ...usable.map((name) => button(`使用 ${name}`)),
-      ...mainButtons(p).slice(0, 13 - usable.length),
+      ...buttonsFor(p).slice(0, 13 - usable.length),
     ].slice(0, 13),
   })
 }
@@ -816,7 +1008,8 @@ const buy = (p, name, rawCount) => {
   if (!list) return result(p, { title: '商店', facts: ['這裡沒有商店。'] })
   if (!list.includes(name)) return shop(p)
   const price = ITEMS[name].price
-  const count = parseCount(rawCount, Math.floor(p.stones / price))
+  // 「全部」= 買到靈石用完；一顆都買不起時仍以 1 顆計算，提示才會顯示正確價格
+  const count = parseCount(rawCount, Math.max(1, Math.floor(p.stones / price)))
   const cost = price * count
   if (count <= 0 || cost > p.stones) {
     return result(p, { title: '商店', facts: [`靈石不夠，${name}×${count} 要 ${fmt(cost)} 靈石。`] })
@@ -854,6 +1047,7 @@ const HELP = [
   `⚡ 突破：大境界圓滿、且歷練滿 ${TRIAL_NEED} 隻同境界以上妖獸後，衝擊下一境界`,
   '🗺️ 地圖 / 前往 地名：移動到其他區域',
   '🏪 商店 / 買 物品 數量 / 賣 物品 全部',
+  '🕯️ 秘境：花一年與靈石闖古修洞府，擲 d20 檢定；可調息一次，或隨時「退出秘境」',
   '🎒 背包 / 使用 物品',
   '👤 狀態：查看角色面板',
   '🔄 重新開始：放棄這一世，重新投胎',
@@ -884,7 +1078,7 @@ const ALIASES = {
 // 取名時不能用的字（都是指令）
 const RESERVED = new Set([
   ...Object.values(ALIASES),
-  ...['修煉', '閉關', '探索', '突破', '背包', '地圖', '商店', '攻擊', '防禦', '逃跑', '重擲靈根', '踏入仙途'],
+  ...['修煉', '閉關', '探索', '突破', '背包', '地圖', '商店', '攻擊', '防禦', '逃跑', '重擲靈根', '踏入仙途', '秘境', '調息', '退出秘境', ...Object.keys(CLASSES)],
 ])
 
 export const handle = (p, input) => {
@@ -928,6 +1122,9 @@ export const handle = (p, input) => {
   if (useMatch) return useItem(p, useMatch[1])
 
   if (p.combat) return combatAction(p, text)
+  if (p.dungeon) return dungeonAction(p, text)
+  if (text === '秘境') return enterDungeon(p)
+  if (Object.hasOwn(CLASSES, text)) return chooseClass(p, text)
   if (['攻擊', '防禦', '逃跑'].includes(text)) {
     return result(p, { title: '四下無敵', facts: ['附近沒有敵人。想找妖獸練手，就去「探索」吧。'] })
   }
@@ -942,7 +1139,7 @@ export const handle = (p, input) => {
   const goMatch = text.match(/^(?:前往|去)\s*(\S+)$/)
   if (goMatch) return travel(p, goMatch[1])
 
-  const buyMatch = text.match(/^買\s*(\S+?)(?:\s*[x×]?\s*(\d+))?$/)
+  const buyMatch = text.match(/^買\s*(\S+?)(?:\s*[x×]?\s*(\d+|全部))?$/)
   if (buyMatch) return buy(p, buyMatch[1], buyMatch[2])
 
   const sellMatch = text.match(/^賣\s*(\S+?)(?:\s*[x×]?\s*(\d+|全部))?$/)
@@ -965,6 +1162,8 @@ export const profile = (p) => {
     name: p.name,
     realm: realmName(p.level),
     root: rootText(p.root),
+    cls: p.cls || '未擇道',
+    attrs: attrText(p),
     location: p.location,
     hp: p.hp,
     maxHp: s.maxHp,
@@ -991,6 +1190,8 @@ export const profileText = (p) => {
   return [
     `👤 ${d.name}｜${d.realm}`,
     `🌱 靈根：${d.root}`,
+    `🧭 職業：${d.cls}`,
+    `📊 屬性：${d.attrs}`,
     `📍 ${d.location}`,
     `❤️ 生命 ${fmt(d.hp)}/${fmt(d.maxHp)}`,
     `✨ 修為 ${fmt(d.exp)}/${fmt(d.need)}`,

@@ -25,7 +25,7 @@ export const play = async (userId, input) => {
         facts: out.facts,
         input: out.input,
         player: profile(player),
-        scene: LOCATIONS[player.location].desc,
+        scene: out.scene || LOCATIONS[player.location].desc,
       })
     }
     // 只記住劇情的開頭，讓下一幕能接得上，又不會讓提示詞越來越長

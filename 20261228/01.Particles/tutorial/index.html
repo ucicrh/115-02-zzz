@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>前端教室｜粒子背景</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="hero">
+    <!-- 粒子的容器放這裡 -->
+    <div id="heroParticles" class="heroParticles"></div>
+    <div class="hero-content container text-center">
+      <h1 class="display-3 fw-bold">前端教室</h1>
+      <p class="lead mb-4">從 HTML 到 Bootstrap，做出你的第一個網站</p>
+      <a href="#features" class="btn btn-light btn-lg">瀏覽課程</a>
+    </div>
+  </header>
+
+  <main id="features" class="features py-5">
+    <div class="container py-5">
+      <h2 class="text-center fw-bold mb-5">為什麼選擇前端教室</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
+        <div class="col">
+          <i class="bi bi-code-slash fs-1 text-brand" aria-hidden="true"></i>
+          <h3 class="h5 mt-2">每週實作</h3>
+          <p class="text-body-secondary mb-0">每堂課都有範例和練習，邊做邊學。</p>
+        </div>
+        <div class="col">
+          <i class="bi bi-people fs-1 text-brand" aria-hidden="true"></i>
+          <h3 class="h5 mt-2">小班教學</h3>
+          <p class="text-body-secondary mb-0">每班 15 人，老師能照顧到每位學員。</p>
+        </div>
+        <div class="col">
+          <i class="bi bi-robot fs-1 text-brand" aria-hidden="true"></i>
+          <h3 class="h5 mt-2">AI 協作</h3>
+          <p class="text-body-secondary mb-0">學會用 AI Agent 加速開發與檢查作品。</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- 套件的 JS 放這裡 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

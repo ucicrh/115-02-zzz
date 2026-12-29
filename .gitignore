@@ -2,3 +2,7 @@ git-test/
 *.mp4
 
 llama/
+
+# ComfyUI 程式與模型
+Comfy Desktop/
+Comfy-Desktop/

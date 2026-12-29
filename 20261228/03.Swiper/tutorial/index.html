@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <!-- 文字編碼與手機版面設定 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>前端教室｜輪播</title>
+  <!-- Bootstrap 樣式 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- 圖示字型 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- 套件的 CSS 放這裡 -->
+  <!-- Swiper 輪播套件的樣式 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  <!-- 自己的樣式放最後，才能覆蓋前面的設定 -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- 多出來的圖片，先註解掉（會顯示在輪播上方、超出畫面寬度）：
+  <img src="https://picsum.photos/1800/900/?random=10"> -->
+  <!-- 大圖輪播放這裡 -->
+  <!-- 輪播的最外層容器：swiper 套用套件樣式，banner-swiper 讓 main.js 找到它 -->
+  <div class="swiper banner-swiper">
+    <!-- 裝投影片的軌道，滑動時移動的就是它 -->
+    <div class="swiper-wrapper">
+      <!-- 每個 swiper-slide 是一張投影片，共 10 張；圖片來自 picsum.photos 的隨機照片 -->
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=1" alt="促銷商品 01">
+        <p class="banner-text">促銷商品 01</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=2" alt="促銷商品 02">
+        <p class="banner-text">促銷商品 02</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=3" alt="促銷商品 03">
+        <p class="banner-text">促銷商品 03</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=4" alt="促銷商品 04">
+        <p class="banner-text">促銷商品 04</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=5" alt="促銷商品 05">
+        <p class="banner-text">促銷商品 05</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=6" alt="促銷商品 06">
+        <p class="banner-text">促銷商品 06</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=7" alt="促銷商品 07">
+        <p class="banner-text">促銷商品 07</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=8" alt="促銷商品 08">
+        <p class="banner-text">促銷商品 08</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=9" alt="促銷商品 09">
+        <p class="banner-text">促銷商品 09</p> <!-- 疊在圖片上的標語 -->
+      </div>
+      <div class="swiper-slide">
+        <img class="banner-img" src="https://picsum.photos/1800/900/?random=10" alt="促銷商品 10">
+        <p class="banner-text">促銷商品 10</p> <!-- 疊在圖片上的標語 -->
+      </div>
+    </div>
+    <!-- 下方小圓點 -->
+    <div class="swiper-pagination"></div>
+
+    <!-- 左右箭頭 -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+
+    <!-- 底部捲軸（main.js 目前沒有設定 scrollbar，所以不會顯示） -->
+    <div class="swiper-scrollbar"></div>
+  </div>
+  <!-- 主要內容 -->
+  <main class="py-5">
+    <div class="container">
+      <!-- 頁面標題 -->
+      <h1 class="h2 fw-bold mb-4">熱門課程</h1>
+
+      <!-- 課程卡片開始 -->
+      <!-- 卡片區的外層（目前只是一般格線，還沒做成輪播） -->
+      <div class="course-swiper">
+        <!-- 手機一欄，中型螢幕以上三欄 -->
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <!-- 一張課程卡片：色塊圖示、名稱、介紹、價格；下面五張結構相同 -->
+          <div class="col">
+            <div class="card">
+              <div class="course-cover bg-primary-subtle text-primary-emphasis"><i class="bi bi-filetype-html"
+                  aria-hidden="true"></i></div>
+              <div class="card-body">
+                <h3 class="card-title h5">HTML 網頁結構</h3>
+                <p class="card-text text-body-secondary">語意化標籤、表單、無障礙，打好網頁基礎。</p>
+                <p class="fw-bold mb-0">NT$ 3,600</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <!-- 卡片二：CSS -->
+              <div class="course-cover bg-info-subtle text-info-emphasis"><i class="bi bi-filetype-css"
+                  aria-hidden="true"></i></div>
+              <div class="card-body">
+                <h3 class="card-title h5">CSS 版面</h3>
+                <p class="card-text text-body-secondary">從盒模型到 Flexbox、Grid，再到 RWD。每個單元都有互動練習，看得到每個屬性的效果。</p>
+                <p class="fw-bold mb-0">NT$ 4,800</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <!-- 卡片三：Bootstrap -->
+              <div class="course-cover bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-bootstrap"
+                  aria-hidden="true"></i></div>
+              <div class="card-body">
+                <h3 class="card-title h5">Bootstrap 5 快速建站</h3>
+                <p class="card-text text-body-secondary">格線系統、元件、客製化，一次做出完整網站。</p>
+                <p class="fw-bold mb-0">NT$ 6,000</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <!-- 卡片四：JavaScript -->
+              <div class="course-cover bg-warning-subtle text-warning-emphasis"><i class="bi bi-filetype-js"
+                  aria-hidden="true"></i></div>
+              <div class="card-body">
+                <h3 class="card-title h5">JavaScript 互動網頁</h3>
+                <p class="card-text text-body-secondary">DOM 操作、事件、資料串接，讓網頁動起來。</p>
+                <p class="fw-bold mb-0">NT$ 4,800</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <!-- 卡片五：AI Agent -->
+              <div class="course-cover bg-success-subtle text-success-emphasis"><i class="bi bi-robot"
+                  aria-hidden="true"></i></div>
+              <div class="card-body">
+                <h3 class="card-title h5">AI Agent 協作實務</h3>
+                <p class="card-text text-body-secondary">認識 Agent，學會五步協作規範與任務驗收。</p>
+                <p class="fw-bold mb-0">NT$ 3,000</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <!-- 卡片六：MCP -->
+              <div class="course-cover bg-danger-subtle text-danger-emphasis"><i class="bi bi-plug"
+                  aria-hidden="true"></i></div>
+              <div class="card-body">
+                <h3 class="card-title h5">Claude MCP 實作</h3>
+                <p class="card-text text-body-secondary">用 MCP 串接 Figma、Notion、瀏覽器工具。</p>
+                <p class="fw-bold mb-0">NT$ 3,000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 課程卡片結束 -->
+    </div>
+  </main>
+
+
+  <!-- 套件的 JS 放這裡 -->
+  <!-- 先載入套件，main.js 才找得到 Swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  <!-- 自己的程式 -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
