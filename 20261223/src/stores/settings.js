@@ -15,4 +15,6 @@ export const useSettingsStore = defineStore('settings', () => {
     selectedAlarmId,
     selectedAlarm,
   }
+}, {
+  persist: true,
 })

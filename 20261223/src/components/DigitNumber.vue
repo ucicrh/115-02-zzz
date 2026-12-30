@@ -85,25 +85,25 @@
 </template>
 
 <script setup>
-  defineProps({
-    color: String,
-    data: String,
-  })
+defineProps({
+  color: String,
+  data: String,
+})
 </script>
 
 <style scoped>
-  svg {
-    width: 100px;
-    height: 150px;
-    filter: drop-shadow(0px 0px 5px yellow);
-  }
+svg {
+  width: 100px;
+  height: 150px;
+  filter: drop-shadow(0px 0px 5px yellow);
+}
 
-  rect,
-  circle {
-    fill: transparent;
-  }
+rect,
+circle {
+  fill: transparent;
+}
 
-  .active {
-    fill: v-bind(color);
-  }
+.active {
+  fill: v-bind(color);
+}
 </style>

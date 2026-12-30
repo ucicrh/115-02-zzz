@@ -11,7 +11,17 @@
     </v-app-bar>
 
     <v-main>
-      <router-view />
+      <!-- Component 代表目前應該顯示的頁面元件 -->
+      <router-view v-slot="{ Component }">
+        <!--
+          keep-alive 被包住的內容不會被銷毀
+          include 指定要保留的元件名稱
+        -->
+        <!-- component 動態元件，用 is 定義顯示什麼元件 -->
+        <keep-alive include="index">
+          <component :is="Component" />
+        </keep-alive>
+      </router-view>
     </v-main>
   </v-app>
 </template>

@@ -6,3 +6,5 @@ llama/
 # ComfyUI 程式與模型
 Comfy Desktop/
 Comfy-Desktop/
+.env
+node_modules/

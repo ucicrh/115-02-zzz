@@ -1,13 +1,14 @@
+import eslintConfigPrettier from 'eslint-config-prettier/flat'
 import vuetify from 'eslint-config-vuetify'
-import prettierRecommended from 'eslint-plugin-prettier/recommended'
 
 export default vuetify(
   {
     ts: false,
   },
+  eslintConfigPrettier,
   {
-    ignores: ['src/typed-router.d.ts', 'dist'],
+    rules: {
+      'antfu/top-level-function': 'off',
+    },
   },
-  // 必須放最後：關掉與 Prettier 衝突的規則，並把 Prettier 格式問題當成 ESLint 錯誤
-  prettierRecommended,
 )

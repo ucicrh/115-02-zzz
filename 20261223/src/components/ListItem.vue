@@ -29,36 +29,36 @@
 </template>
 
 <script setup>
-  import { ref, useTemplateRef } from 'vue'
-  import { useRules } from 'vuetify'
+import { ref, useTemplateRef } from 'vue'
+import { useRules } from 'vuetify'
 
-  const rules = useRules()
+const rules = useRules()
 
-  const props = defineProps({
-    item: {
-      type: Object,
-    },
-  })
+const props = defineProps({
+  item: {
+    type: Object,
+  },
+})
 
-  const emit = defineEmits(['update', 'delete'])
+const emit = defineEmits(['update', 'delete'])
 
-  const textField = useTemplateRef('textField')
+const textField = useTemplateRef('textField')
 
-  const edit = ref(false)
-  const model = ref('')
+const edit = ref(false)
+const model = ref('')
 
-  function startEdit() {
-    model.value = props.item.text
-    edit.value = true
-  }
+const startEdit = () => {
+  model.value = props.item.text
+  edit.value = true
+}
 
-  function cancelEdit() {
-    edit.value = false
-  }
+const cancelEdit = () => {
+  edit.value = false
+}
 
-  function submitEdit() {
-    if (!textField.value.isValid) return
-    emit('update', model.value)
-    edit.value = false
-  }
+const submitEdit = () => {
+  if (!textField.value.isValid) return
+  emit('update', model.value)
+  edit.value = false
+}
 </script>
